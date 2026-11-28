@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Title from '#lib/common/components/Title.svelte';
-	import { Flag, Trophy } from 'lucide-svelte';
+	import { Trophy } from 'lucide-svelte';
 	import BitplanePuzzle from './BitplanePuzzle.svelte';
 
 	import type { PageData } from './$types';
@@ -35,17 +35,8 @@
 		Our open CTF group plays online competitions, shares writeups, and walks newcomers through their
 		first flags.
 	</p>
-	<section class="grid items-start gap-y-6 lg:grid-cols-16" aria-labelledby="challenge-title">
-		<div class="lg:col-start-1 lg:col-end-5">
-			<div class="flex items-center gap-2">
-				<Flag size={18} aria-hidden="true" />
-				<h2 id="challenge-title" class="m-0 type-label font-550">PUZZLE</h2>
-			</div>
-			<p class="type-body-1 text-2 lg:pr-8">Find the flag hidden in the image.</p>
-		</div>
-		<div class="min-w-0 lg:col-start-5 lg:col-end-17">
-			<BitplanePuzzle />
-		</div>
+	<section aria-labelledby="challenge-title">
+		<BitplanePuzzle />
 	</section>
 	<section class="grid mt-24 items-start gap-y-6 lg:grid-cols-16" aria-labelledby="seasons-title">
 		<div class="lg:col-start-1 lg:col-end-5">

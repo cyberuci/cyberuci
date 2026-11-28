@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { Flag } from 'lucide-svelte';
 	import { asset } from '$app/paths';
 	import { bitPlane, checkFlag } from './challenge';
 
@@ -89,83 +90,93 @@
 	}
 </script>
 
-<div
-	class="puzzle-card border border-gray-4 rounded-lg border-solid background-2 p-5 dark:border-graydark-4 sm:p-6"
->
-	<h3 class="mt-0 type-heading-2">Bitplane Hunt</h3>
-	<div class="puzzle-layout grid items-start gap-6">
-		<div class="min-w-0">
-			<div class="overflow-hidden rounded background-3" aria-busy={!ready && !failed}>
-				<canvas
-					bind:this={canvas}
-					class="block aspect-[2000/1499] h-auto w-full"
-					aria-label="Anteater puzzle image. Use the channel and bit controls to reveal hidden text."
-				></canvas>
+<div class="puzzle-card">
+	<div class="overflow-hidden border border-[#858585] rounded-lg border-solid bg-[#000]">
+		<p class="px-4 type-label text-2">ctf@cyberuci</p>
+		<hr class="m-0 border-0 border-t border-[#3d3d3d] border-solid" />
+
+		<div class="px-5 pt-5 sm:px-6 sm:pt-6">
+			<div class="flex items-center gap-2">
+				<Flag size={18} aria-hidden="true" />
+				<h2 id="challenge-title" class="m-0 type-label font-550">PUZZLE</h2>
 			</div>
-			{#if failed}
-				<p role="alert" class="type-body-1">Could not load the image. Reload to retry.</p>
-			{:else if !ready}
-				<p role="status" class="type-label">Loading puzzle…</p>
-			{/if}
+			<p class="mb-0 mt-3 type-body-1 text-2">Find the flag hidden in the image.</p>
 		</div>
-		<div class="min-w-0">
-			<fieldset disabled={!ready} class="m-0 min-w-0 border-0 p-0">
-				<legend class="mb-3 type-label">Color channel</legend>
-				<div class="flex flex-wrap gap-4">
-					{#each channels as option (option.value)}
-						<label class="flex cursor-pointer items-center gap-2 type-label"
-							><input
-								type="radio"
-								class="size-4 accent-blue-9"
-								name="channel"
-								value={option.value}
-								bind:group={channel}
-							/>{option.name}</label
-						>
-					{/each}
+
+		<div class="puzzle-layout grid items-start gap-6 p-5 sm:p-6">
+			<div class="min-w-0">
+				<div class="overflow-hidden rounded background-3" aria-busy={!ready && !failed}>
+					<canvas
+						bind:this={canvas}
+						class="block aspect-[2000/1499] h-auto w-full"
+						aria-label="Anteater puzzle image. Use the channel and bit controls to reveal hidden text."
+					></canvas>
 				</div>
-				<label for="bit-plane" class="mt-5 block type-label">Bit plane: {bit}</label>
-				<input
-					id="bit-plane"
-					type="range"
-					min="0"
-					max="7"
-					bind:value={bit}
-					disabled={channel < 0}
-					class="my-3 w-full accent-blue-9"
-				/>
-			</fieldset>
-			<form onsubmit={submit} class="mt-5">
-				<label for="ctf-flag" class="mb-2 block type-label">Your flag</label>
-				<div class="flex flex-wrap gap-3">
+				{#if failed}
+					<p role="alert" class="type-body-1">Could not load the image. Reload to retry.</p>
+				{:else if !ready}
+					<p role="status" class="type-label">Loading puzzle…</p>
+				{/if}
+			</div>
+			<div class="min-w-0">
+				<fieldset disabled={!ready} class="m-0 min-w-0 border-0 p-0">
+					<legend class="mb-3 type-label">Color channel</legend>
+					<div class="flex flex-wrap gap-4">
+						{#each channels as option (option.value)}
+							<label class="flex cursor-pointer items-center gap-2 type-label"
+								><input
+									type="radio"
+									class="size-4 accent-blue-9"
+									name="channel"
+									value={option.value}
+									bind:group={channel}
+								/>{option.name}</label
+							>
+						{/each}
+					</div>
+					<label for="bit-plane" class="mt-5 block type-label">Bit plane: {bit}</label>
 					<input
-						id="ctf-flag"
-						bind:value={flag}
-						required
-						maxlength="128"
-						placeholder={'p3tr{...}'}
-						spellcheck="false"
-						autocomplete="off"
-						autocapitalize="off"
-						class="min-w-0 w-full flex-[1_1_12rem] border border-gray-6 rounded border-solid background px-3 py-3 type-label text dark:border-graydark-6"
+						id="bit-plane"
+						type="range"
+						min="0"
+						max="7"
+						bind:value={bit}
+						disabled={channel < 0}
+						class="my-3 w-full accent-blue-9"
 					/>
-					<button
-						type="submit"
-						disabled={!ready || !flag.trim()}
-						class="text-white cursor-pointer rounded border-none bg-blue-9 px-5 py-3 type-label transition-colors disabled:cursor-not-allowed hover:bg-blue-10 disabled:opacity-50"
-						>Check flag</button
+				</fieldset>
+				<form onsubmit={submit} class="mt-5">
+					<label for="ctf-flag" class="mb-2 block type-label">Your flag</label>
+					<div class="flex flex-wrap gap-3">
+						<input
+							id="ctf-flag"
+							bind:value={flag}
+							required
+							maxlength="128"
+							placeholder={'p3tr{...}'}
+							spellcheck="false"
+							autocomplete="off"
+							autocapitalize="off"
+							class="min-w-0 w-full flex-[1_1_12rem] border border-gray-6 rounded border-solid background px-3 py-3 type-label text dark:border-graydark-6"
+						/>
+						<button
+							type="submit"
+							disabled={!ready || !flag.trim()}
+							class="text-white cursor-pointer rounded border-none bg-blue-9 px-5 py-3 type-label transition-colors disabled:cursor-not-allowed hover:bg-blue-10 disabled:opacity-50"
+							>Check flag</button
+						>
+					</div>
+					<p
+						role="status"
+						aria-live="polite"
+						class="min-h-7 type-body-1"
+						class:text-blue-11={solved}
+						class:dark:text-bluedark-11={solved}
 					>
-				</div>
-				<p
-					role="status"
-					aria-live="polite"
-					class="min-h-7 type-body-1"
-					class:text-blue-11={solved}
-					class:dark:text-bluedark-11={solved}
-				>
-					{message}
-				</p>
-			</form>
+						{message}
+					</p>
+				</form>
+			</div>
 		</div>
 	</div>
 </div>
