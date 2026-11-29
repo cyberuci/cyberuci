@@ -20,7 +20,9 @@ import {
 	HeartIcon,
 	BillIcon,
 	DatabaseIcon,
-	TerminalIcon
+	TerminalIcon,
+	LockIcon,
+	TargetIcon
 } from '@sanity/icons';
 import groq from 'groq';
 
@@ -174,13 +176,17 @@ export default defineConfig({
 													.documentId('infrastructurePage')
 											),
 										S.listItem()
-											.title('Competition Teams Page')
+											.title('CCDC Page')
+											.icon(LockIcon)
+											.child(S.document().schemaType('ccdcPage').documentId('ccdcPage')),
+										S.listItem()
+											.title('CPTC Page')
 											.icon(TerminalIcon)
-											.child(
-												S.document()
-													.schemaType('competitionTeamsPage')
-													.documentId('competitionTeamsPage')
-											)
+											.child(S.document().schemaType('cptcPage').documentId('cptcPage')),
+										S.listItem()
+											.title('CTF Page')
+											.icon(TargetIcon)
+											.child(S.document().schemaType('ctfPage').documentId('ctfPage'))
 									])
 							),
 						S.listItem()

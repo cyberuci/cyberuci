@@ -14,7 +14,9 @@
 		Calendar,
 		GraduationCap,
 		Users,
-		SquareTerminal
+		SquareTerminal,
+		Flag,
+		Shield
 	} from 'lucide-svelte';
 	import ListGroup from './ListGroup.svelte';
 	import { onMount } from 'svelte';
@@ -87,21 +89,31 @@
 {/snippet}
 
 {#snippet SubteamsItems()}
-	<div class="grid grid-cols-[1fr_1fr_1fr] gap-2">
-		{@render ListItem({ href: '/subteams/graphics', title: 'Graphics', Icon: Palette })}
-		{@render ListItem({ href: '/subteams/outreach', title: 'Outreach', Icon: Users })}
-		{@render ListItem({ href: '/subteams/web', title: 'Web', Icon: Globe })}
-		{@render ListItem({ href: '/subteams/social-media', title: 'Social Media', Icon: Heart })}
+	<div class="grid grid-cols-[1fr_1fr_1fr_1fr] gap-2">
+		{@render ListItem({
+			href: '/subteams/ccdc',
+			title: 'CCDC Team',
+			Icon: Shield
+		})}
+		{@render ListItem({
+			href: '/subteams/cptc',
+			title: 'CPTC Team',
+			Icon: SquareTerminal
+		})}
+		{@render ListItem({
+			href: '/subteams/ctf',
+			title: 'CTF Team',
+			Icon: Flag
+		})}
 		{@render ListItem({
 			href: '/subteams/infrastructure',
 			title: 'Infrastructure',
 			Icon: HardDrive
 		})}
-		{@render ListItem({
-			href: '/subteams/competition',
-			title: 'Competition Teams',
-			Icon: SquareTerminal
-		})}
+		{@render ListItem({ href: '/subteams/graphics', title: 'Graphics', Icon: Palette })}
+		{@render ListItem({ href: '/subteams/outreach', title: 'Outreach', Icon: Users })}
+		{@render ListItem({ href: '/subteams/web', title: 'Web', Icon: Globe })}
+		{@render ListItem({ href: '/subteams/social-media', title: 'Social Media', Icon: Heart })}
 	</div>
 {/snippet}
 
