@@ -4,7 +4,7 @@
 	import { Temporal } from 'temporal-polyfill';
 	import { siDiscord } from 'simple-icons';
 	import DOMPurify from 'dompurify';
-	import { ArrowRight, ChevronDown, ChevronUp, X } from 'lucide-svelte';
+	import { ArrowRight, ChevronDown, ChevronUp, X } from '@lucide/svelte';
 
 	import type { PageProps } from './$types';
 	import { type CalendarEvent } from '#lib/common/components/Calendar/types';

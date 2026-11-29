@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Eye, EyeOff } from 'lucide-svelte';
+	import { Eye, EyeOff } from '@lucide/svelte';
 	import logoImg from './logo.png';
 	import stickerPatch from './sticker2.png';
 	import stickerSecure from './general_design3.png';
@@ -236,8 +236,8 @@
 		const bottom = sy + sh;
 		let x = sx;
 		let y = sy;
-		let w = sw;
-		let h = sh;
+		let w: number;
+		let h: number;
 		const isCorner = handle.length === 2;
 
 		if (isCorner) {

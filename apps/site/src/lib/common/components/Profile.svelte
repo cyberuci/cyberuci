@@ -4,7 +4,7 @@
 		type SanityImageSource
 	} from '@sanity/image-url';
 	import { client } from '#lib/sanity/sanityClient';
-	import { User } from 'lucide-svelte';
+	import { User } from '@lucide/svelte';
 
 	const builder = imageUrlBuilder(client);
 

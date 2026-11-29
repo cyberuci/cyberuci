@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Icon as LucideIcon } from 'lucide-svelte';
+	import type { Icon as LucideIcon } from '@lucide/svelte';
 
 	export let Icon: typeof LucideIcon;
 	export let title: string;

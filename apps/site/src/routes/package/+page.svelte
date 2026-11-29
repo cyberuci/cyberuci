@@ -16,7 +16,7 @@
 		Sparkles,
 		Mail,
 		Trophy
-	} from 'lucide-svelte';
+	} from '@lucide/svelte';
 
 	import { client } from '#lib/sanity/sanityClient';
 	import { createImageUrlBuilder as imageUrlBuilder } from '@sanity/image-url';

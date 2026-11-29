@@ -1,7 +1,7 @@
 <script lang="ts">
 	// Libraries
 	import { goto } from '$app/navigation';
-	import { CalendarDays, Medal, FlaskConical, MessagesSquare } from 'lucide-svelte';
+	import { CalendarDays, Medal, FlaskConical, MessagesSquare } from '@lucide/svelte';
 	import { client } from '#lib/sanity/sanityClient';
 	import {
 		createImageUrlBuilder as imageUrlBuilder,

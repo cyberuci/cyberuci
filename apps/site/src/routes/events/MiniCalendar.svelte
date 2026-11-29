@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Temporal } from 'temporal-polyfill';
 	import { type CalendarType } from '@schedule-x/calendar';
-	import { ChevronLeft, ChevronRight } from 'lucide-svelte';
+	import { ChevronLeft, ChevronRight } from '@lucide/svelte';
 
 	import { type CalendarEvent } from '#lib/common/components/Calendar/types';
 	import { parseZoned } from '#lib/common/components/Calendar/transform';

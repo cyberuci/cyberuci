@@ -3,7 +3,7 @@
 	import Title from '#lib/common/components/Title.svelte';
 	import Project from './Project.svelte';
 	import { browser } from '$app/env';
-	import { BadgeQuestionMark, HardDrive, Server, Users } from 'lucide-svelte';
+	import { BadgeQuestionMark, HardDrive, Server, Users } from '@lucide/svelte';
 
 	interface Props {
 		data: PageData;

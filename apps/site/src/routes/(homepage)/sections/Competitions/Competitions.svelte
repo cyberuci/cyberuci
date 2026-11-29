@@ -2,7 +2,7 @@
 	// Libraries
 	import { resolve } from '$app/paths';
 	import { client } from '#lib/sanity/sanityClient';
-	import { Medal, Info } from 'lucide-svelte';
+	import { Medal, Info } from '@lucide/svelte';
 	import {
 		createImageUrlBuilder as imageUrlBuilder,
 		type SanityImageSource
