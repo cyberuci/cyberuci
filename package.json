@@ -31,14 +31,5 @@
     "smol-toml": "^1.9.1",
     "rollup": "^4.59.0"
   },
-  "pnpm": {
-    "packageExtensions": {
-      "@portabletext/editor@2.21.3": {
-        "dependencies": {
-          "@portabletext/sanity-bridge": "1.2.14"
-        }
-      }
-    }
-  },
   "packageManager": "pnpm@10.13.1"
 }
