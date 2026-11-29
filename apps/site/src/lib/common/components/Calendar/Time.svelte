@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Temporal } from 'temporal-polyfill';
 	import 'temporal-polyfill/global';
-	import { Clock } from 'lucide-svelte';
+	import { Clock } from '@lucide/svelte';
 	import { parseZoned } from './transform';
 
 	interface Props {

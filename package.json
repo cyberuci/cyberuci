@@ -27,7 +27,8 @@
     "node": "24.x"
   },
   "overrides": {
-    "temporal-polyfill": "0.3.0"
+    "temporal-polyfill": "0.3.0",
+    "smol-toml": "^1.9.1"
   },
   "pnpm": {
     "packageExtensions": {

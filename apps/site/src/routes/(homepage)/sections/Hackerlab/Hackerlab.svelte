@@ -1,6 +1,6 @@
 <script lang="ts">
 	// Libraries
-	import { Clock, ExternalLink, FlaskConical, MapPin } from 'lucide-svelte';
+	import { Clock, ExternalLink, FlaskConical, MapPin } from '@lucide/svelte';
 	import {
 		createImageUrlBuilder as imageUrlBuilder,
 		type SanityImageSource

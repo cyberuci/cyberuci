@@ -2,9 +2,9 @@
 	import PortableText from '#lib/portableText/PortableText.svelte';
 
 	import type { Resources } from './+page.svelte';
-	import { ArrowUpRight } from 'lucide-svelte';
+	import { ArrowUpRight } from '@lucide/svelte';
 	import logoColorPng from '../brand/logo-color.png';
-	import { Pin } from 'lucide-svelte';
+	import { Pin } from '@lucide/svelte';
 
 	interface typeData {
 		resource: Resources;

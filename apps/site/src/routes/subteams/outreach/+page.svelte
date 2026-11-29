@@ -7,7 +7,7 @@
 		createImageUrlBuilder as imageUrlBuilder,
 		type SanityImageSource
 	} from '@sanity/image-url';
-	import { ScanSearch, BadgeQuestionMark } from 'lucide-svelte';
+	import { ScanSearch, BadgeQuestionMark } from '@lucide/svelte';
 
 	interface Props {
 		data: PageData;

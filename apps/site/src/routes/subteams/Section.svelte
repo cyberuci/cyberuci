@@ -10,8 +10,8 @@
 		Flag,
 		Shield,
 		SquareTerminal
-	} from 'lucide-svelte';
-	import type { Icon } from 'lucide-svelte';
+	} from '@lucide/svelte';
+	import type { Icon } from '@lucide/svelte';
 
 	interface Props {
 		name: string;

@@ -17,7 +17,7 @@
 		SquareTerminal,
 		Flag,
 		Shield
-	} from 'lucide-svelte';
+	} from '@lucide/svelte';
 	import ListGroup from './ListGroup.svelte';
 	import { onMount } from 'svelte';
 

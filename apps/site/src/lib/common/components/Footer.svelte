@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { Mail } from 'lucide-svelte';
+	import { Mail } from '@lucide/svelte';
 	import Logo from './Logo.svelte';
 	import { siDiscord, siInstagram, siGithub } from 'simple-icons';
 

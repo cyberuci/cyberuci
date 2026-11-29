@@ -4,7 +4,7 @@
 
 	// Libraries
 	import { resolve } from '$app/paths';
-	import { CalendarDays, MapPin, ArrowRight } from 'lucide-svelte';
+	import { CalendarDays, MapPin, ArrowRight } from '@lucide/svelte';
 	import { siDiscord } from 'simple-icons';
 
 	// Internal Components and Scripts

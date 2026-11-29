@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { CustomBlockComponentProps } from '@portabletext/svelte';
-	import { ExternalLink } from 'lucide-svelte';
+	import { ExternalLink } from '@lucide/svelte';
 
 	interface Props {
 		portableText: CustomBlockComponentProps<{ label: string; url: string }>;

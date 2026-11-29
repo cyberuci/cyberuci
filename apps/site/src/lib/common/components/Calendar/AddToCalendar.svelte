@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { tick } from 'svelte';
 	import { resolve } from '$app/paths';
-	import { CalendarPlus, ChevronDown, Download } from 'lucide-svelte';
+	import { CalendarPlus, ChevronDown, Download } from '@lucide/svelte';
 	import { siGooglecalendar } from 'simple-icons';
 
 	import { type CalendarEvent } from './types';

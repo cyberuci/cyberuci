@@ -21,7 +21,7 @@
 		SquareTerminal,
 		Flag,
 		Shield
-	} from 'lucide-svelte';
+	} from '@lucide/svelte';
 	import { cubicOut } from 'svelte/easing';
 	import { fade, fly, slide } from 'svelte/transition';
 	import { resolve } from '$app/paths';
