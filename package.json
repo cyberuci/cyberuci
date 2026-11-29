@@ -28,7 +28,8 @@
   },
   "overrides": {
     "temporal-polyfill": "0.3.0",
-    "smol-toml": "^1.9.1"
+    "smol-toml": "^1.9.1",
+    "rollup": "^4.59.0"
   },
   "pnpm": {
     "packageExtensions": {

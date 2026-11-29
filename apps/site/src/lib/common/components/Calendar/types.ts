@@ -1,3 +1,12 @@
+export interface CalendarColor {
+	colorName: string;
+	lightColors: {
+		main: string;
+		container: string;
+		onContainer: string;
+	};
+}
+
 export interface CalendarEvent {
 	id: string;
 	title: string;

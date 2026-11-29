@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { browser } from '$app/env';
-	import { type CalendarType } from '@schedule-x/calendar';
-	import { type CalendarEvent } from '#lib/common/components/Calendar/types';
+	import { type CalendarColor, type CalendarEvent } from '#lib/common/components/Calendar/types';
 	import { parseZoned } from '#lib/common/components/Calendar/transform';
 	import DOMPurify from 'dompurify';
 
@@ -11,7 +10,7 @@
 
 	interface Props {
 		event: CalendarEvent;
-		colors: CalendarType;
+		colors: CalendarColor;
 		spotlight?: boolean;
 	}
 
