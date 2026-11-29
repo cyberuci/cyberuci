@@ -112,8 +112,8 @@
 		})}
 		{@render ListItem({ href: '/subteams/graphics', title: 'Graphics', Icon: Palette })}
 		{@render ListItem({ href: '/subteams/outreach', title: 'Outreach', Icon: Users })}
-		{@render ListItem({ href: '/subteams/social-media', title: 'Social Media', Icon: Heart })}
 		{@render ListItem({ href: '/subteams/web', title: 'Web', Icon: Globe })}
+		{@render ListItem({ href: '/subteams/social-media', title: 'Social Media', Icon: Heart })}
 	</div>
 {/snippet}
 

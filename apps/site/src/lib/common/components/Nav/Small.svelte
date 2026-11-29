@@ -159,11 +159,11 @@
 					{ href: '/subteams/ccdc', title: 'CCDC Team', Icon: Shield },
 					{ href: '/subteams/cptc', title: 'CPTC Team', Icon: SquareTerminal },
 					{ href: '/subteams/ctf', title: 'CTF Team', Icon: Flag },
+					{ href: '/subteams/infrastructure', title: 'Infrastructure', Icon: HardDrive },
 					{ href: '/subteams/graphics', title: 'Graphics', Icon: Palette },
 					{ href: '/subteams/outreach', title: 'Outreach', Icon: Users },
 					{ href: '/subteams/web', title: 'Web', Icon: Globe },
-					{ href: '/subteams/social-media', title: 'Social Media', Icon: Heart },
-					{ href: '/subteams/infrastructure', title: 'Infrastructure', Icon: HardDrive }
+					{ href: '/subteams/social-media', title: 'Social Media', Icon: Heart }
 				]
 			})}
 			{@render Group({
