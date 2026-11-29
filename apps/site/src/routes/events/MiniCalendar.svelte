@@ -1,16 +1,15 @@
 <script lang="ts">
 	import { Temporal } from 'temporal-polyfill';
-	import { type CalendarType } from '@schedule-x/calendar';
 	import { ChevronLeft, ChevronRight } from '@lucide/svelte';
 
-	import { type CalendarEvent } from '#lib/common/components/Calendar/types';
+	import { type CalendarColor, type CalendarEvent } from '#lib/common/components/Calendar/types';
 	import { parseZoned } from '#lib/common/components/Calendar/transform';
 
 	import 'temporal-polyfill/global';
 
 	interface Props {
 		events: CalendarEvent[];
-		colors: Record<string, CalendarType>;
+		colors: Record<string, CalendarColor>;
 		today: Temporal.PlainDate;
 		// ISO dates with upcoming events; every other day is inert
 		selectableDays: string[];
