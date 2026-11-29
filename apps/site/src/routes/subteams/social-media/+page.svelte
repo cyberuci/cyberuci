@@ -13,6 +13,7 @@
 		Workflow
 	} from 'lucide-svelte';
 	import logoImg from '../social-media/logo.png';
+	import testReelImg from '../social-media/Test Reel.png';
 	import { siDiscord, siInstagram, siLinkedin, siTiktok } from 'simple-icons';
 
 	interface Props {
@@ -23,22 +24,93 @@
 
 	const INSTAGRAM_URL = 'https://www.instagram.com/cyberuci/';
 	const TIKTOK_URL = 'https://www.tiktok.com/@cyberuci';
+	const LINKEDIN_URL = 'https://www.linkedin.com/company/cyber-uci/posts/';
+	const DISCORD_URL = 'https://discord.cyberuci.com/';
+	// "Follow" links in the post card header; the send-plane also visits each of these in order
+	const followLinks = [
+		{ name: 'Instagram', href: INSTAGRAM_URL, icon: siInstagram.path },
+		{ name: 'TikTok', href: TIKTOK_URL, icon: siTiktok.path },
+		{ name: 'LinkedIn', href: LINKEDIN_URL, icon: siLinkedin.path },
+		{ name: 'Discord', href: DISCORD_URL, icon: siDiscord.path }
+	];
 	const iconClass = 'cursor-pointer text-[#fff] transition-colors hover:text-bluedark-11';
 	const BLUE = '#3b82f6';
-	const processSteps: { title: string; graphic?: { src: string; alt: string } }[] = [
-		{ title: 'Step 1' },
-		{ title: 'Step 2' },
-		{ title: 'Step 3' },
-		{ title: 'Step 4' }
+	// Placeholder reels shown in the post card — swap in real thumbnails and reel links.
+	const reels = [
+		{ src: testReelImg, alt: 'Cyber@UCI reel', href: INSTAGRAM_URL },
+		{ src: testReelImg, alt: 'Cyber@UCI reel', href: INSTAGRAM_URL },
+		{ src: testReelImg, alt: 'Cyber@UCI reel', href: INSTAGRAM_URL },
+		{ src: testReelImg, alt: 'Cyber@UCI reel', href: INSTAGRAM_URL }
+	];
+	// Bar widths scale relative to the largest count; bars are shown largest first.
+	// Colors are assigned by rank so the gradient always runs dark (top) → light (bottom).
+	const metricColors = [
+		'bg-blue-12 text-blue-3',
+		'bg-blue-9 text-blue-6',
+		'bg-blue-6 text-blue-9',
+		'bg-blue-4 text-blue-11'
+	];
+	const metrics = [
+		{
+			name: 'Discord',
+			count: 1368,
+			unit: 'members',
+			href: DISCORD_URL,
+			icon: siDiscord.path
+		},
+		{
+			name: 'LinkedIn',
+			count: 98,
+			unit: 'followers',
+			href: LINKEDIN_URL,
+			icon: siLinkedin.path
+		},
+		{
+			name: 'Instagram',
+			count: 1080,
+			unit: 'followers',
+			href: INSTAGRAM_URL,
+			icon: siInstagram.path
+		}
+	]
+		.sort((a, b) => b.count - a.count)
+		.map((m, i) => ({ ...m, colors: metricColors[i % metricColors.length] }));
+	const maxMetricCount = Math.max(...metrics.map((m) => m.count));
+	// Placeholder copy — replace with the team's real process. Add `image: { src, alt }` to a step
+	// (import the file at the top) to fill its picture slot.
+	const processSteps: {
+		title: string;
+		description: string;
+		image?: { src: string; alt: string };
+	}[] = [
+		{
+			title: 'Brainstorm & script',
+			description:
+				'Every post starts as an idea from a club event, competition, or meme in the Discord. We pitch concepts, pick the strongest, and write a short script so filming day runs smoothly.'
+		},
+		{
+			title: 'Film',
+			description:
+				'We grab footage at meetings, workshops, and competitions — plus planned shoots for skits and explainers. Members volunteer as talent, so anyone can end up on camera.'
+		},
+		{
+			title: 'Edit',
+			description:
+				'Clips get cut down, captioned, and paired with music and graphics. We work with the Graphics team so every video matches the Cyber@UCI look.'
+		},
+		{
+			title: 'Post & engage',
+			description:
+				'Finished videos go out on Instagram and TikTok. We reply to comments, track what performs, and feed those lessons back into the next round of ideas.'
+		}
 	];
 	let selectedProcessStep = $state(0);
-	const selectedProcessGraphic = $derived(processSteps[selectedProcessStep]?.graphic);
+	const selectedStep = $derived(processSteps[selectedProcessStep]);
 	let liked = $state(false);
 	let heartBurst = $state(0);
 	let repostIcon = $state<HTMLSpanElement>();
 	let logoEl = $state<HTMLImageElement>();
-	let instagramIcon = $state<SVGSVGElement>();
-	let tiktokIcon = $state<SVGSVGElement>();
+	const followIconEls: SVGSVGElement[] = [];
 	let saved = $state(false);
 	let flying = $state(false);
 	let commenting = $state(false);
@@ -46,9 +118,9 @@
 	let comments = $state<string[]>([]);
 	let shareButton: HTMLButtonElement;
 	let nameLink: HTMLAnchorElement;
-	let instagramLink: HTMLAnchorElement;
-	let tiktokLink: HTMLAnchorElement;
+	const followLinkEls: HTMLAnchorElement[] = [];
 	let whatWeDoHeader: HTMLHeadingElement;
+	let postCard: HTMLDivElement;
 	let likeStreak = $state(0);
 	let bookmarkHint = $state('');
 	let bookmarkHintCount = $state(0);
@@ -85,7 +157,7 @@
 			[{ transform: 'rotate(0deg) scale(1)' }, { transform: 'rotate(1080deg) scale(1.2)' }],
 			{ duration: 1500, easing: 'ease-in-out' }
 		);
-		for (const el of [logoEl, instagramIcon, tiktokIcon]) {
+		for (const el of [logoEl, ...followIconEls]) {
 			el?.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(1080deg)' }], {
 				duration: 1500,
 				easing: 'ease-in-out'
@@ -105,7 +177,7 @@
 		if (flying) return;
 
 		const icon = shareButton.querySelector('svg');
-		if (!whatWeDoHeader || !icon) return;
+		if (!whatWeDoHeader || !postCard || !icon) return;
 
 		type Point = { x: number; y: number };
 		type Stop = { point: () => Point; end: 'spin' | 'hover' | 'exit' };
@@ -116,26 +188,25 @@
 			return { x: r.left + r.width / 2 + window.scrollX, y: r.top + r.height / 2 + window.scrollY };
 		};
 		const footer = document.querySelector('footer');
-		const hoverAbove = (el: Element): Point => {
-			const p = centerOf(el);
-			return { x: p.x, y: p.y - el.getBoundingClientRect().height / 2 - 16 };
-		};
+		const size = icon.getBoundingClientRect().width;
+		// While spinning, the square icon sweeps a circle of radius size/√2; add a small gap on top
+		// of that so the plane never overlaps anything while it pauses.
+		const spinRadius = (size * Math.SQRT2) / 2;
+		const tightClearance = spinRadius + 4; // spin stops in the narrow gap under the page title
+		const clearance = spinRadius + 8 + 8; // roomier spots; the extra 8px covers the hover bob
+		// Hover over `xEl`, but `gap` px above the top edge of `aboveEl` (defaults to the same element)
+		const hoverAbove = (xEl: Element, aboveEl: Element = xEl, gap = clearance): Point => ({
+			x: centerOf(xEl).x,
+			y: aboveEl.getBoundingClientRect().top + window.scrollY - gap
+		});
 		const stops: Stop[] = [
-			{ point: () => hoverAbove(nameLink), end: 'spin' },
-			{ point: () => hoverAbove(instagramLink), end: 'spin' },
-			{ point: () => hoverAbove(tiktokLink), end: 'spin' },
-			...(footer
-				? [
-						{
-							point: () => {
-								const r = footer.getBoundingClientRect();
-								return { x: r.left + r.width / 2 + window.scrollX, y: r.top + window.scrollY - 32 };
-							},
-							end: 'hover' as const
-						}
-					]
-				: []),
-			{ point: () => centerOf(whatWeDoHeader), end: 'exit' }
+			{ point: () => hoverAbove(nameLink, postCard, tightClearance), end: 'spin' },
+			...followLinkEls.filter(Boolean).map((el) => ({
+				point: () => hoverAbove(el, postCard, tightClearance),
+				end: 'spin' as const
+			})),
+			...(footer ? [{ point: () => hoverAbove(footer), end: 'hover' as const }] : []),
+			{ point: () => hoverAbove(whatWeDoHeader), end: 'exit' }
 		];
 
 		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -146,7 +217,6 @@
 
 		flying = true;
 		const start = icon.getBoundingClientRect();
-		const size = start.width;
 		const plane = icon.cloneNode(true) as SVGSVGElement;
 		let pos: Point = {
 			x: start.left + size / 2 + window.scrollX,
@@ -195,23 +265,43 @@
 			place();
 			await rotateTo(angle + 720, 900);
 
-			for (const stop of stops) {
+			// The icon points up-right at 0deg, so offset by 45deg to face a direction vector
+			const headingOf = (dx: number, dy: number) => (Math.atan2(dy, dx) * 180) / Math.PI + 45;
+			// Closest equivalent of `target` to the current angle, so the plane never spins the long way
+			const nearest = (target: number) => angle + ((((target - angle) % 360) + 540) % 360) - 180;
+
+			for (const [i, stop] of stops.entries()) {
 				const to = stop.point();
 				const from = pos;
-				// The icon points up-right at 0deg, so offset by 45deg to face the direction of travel
-				const heading = (Math.atan2(to.y - from.y, to.x - from.x) * 180) / Math.PI + 45;
-				const delta = ((((heading - angle) % 360) + 540) % 360) - 180;
-				await rotateTo(angle + delta, 300);
+				const dx = to.x - from.x;
+				const dy = to.y - from.y;
+				const dist = Math.hypot(dx, dy);
+
+				// Quadratic Bézier: bow the path sideways off the straight line, alternating sides per hop
+				const bow = Math.min(dist * 0.3, 260) * (i % 2 === 0 ? 1 : -1);
+				const ctrl: Point = {
+					x: (from.x + to.x) / 2 + (-dy / (dist || 1)) * bow,
+					y: (from.y + to.y) / 2 + (dx / (dist || 1)) * bow
+				};
+
+				// Turn to face the start of the curve before taking off
+				await rotateTo(nearest(headingOf(ctrl.x - from.x, ctrl.y - from.y)), 300);
 
 				const fromScroll = window.scrollY;
 				const toScroll = Math.min(maxScroll(), Math.max(0, to.y - window.innerHeight * 0.45));
-				const duration = Math.min(
-					1800,
-					Math.max(700, Math.hypot(to.x - from.x, to.y - from.y) * 0.8)
-				);
+				const duration = Math.min(1800, Math.max(700, dist * 0.8));
 				await tween(duration, easeInOut, (t) => {
 					window.scrollTo({ top: fromScroll + (toScroll - fromScroll) * t, behavior: 'instant' });
-					pos = { x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t };
+					const u = 1 - t;
+					pos = {
+						x: u * u * from.x + 2 * u * t * ctrl.x + t * t * to.x,
+						y: u * u * from.y + 2 * u * t * ctrl.y + t * t * to.y
+					};
+					// Bank along the curve: face the tangent direction
+					const tx = u * (ctrl.x - from.x) + t * (to.x - ctrl.x);
+					const ty = u * (ctrl.y - from.y) + t * (to.y - ctrl.y);
+					angle = nearest(headingOf(tx, ty));
+					plane.style.transform = `rotate(${angle}deg)`;
 					place();
 				});
 
@@ -230,18 +320,9 @@
 		}
 	}
 
-	onMount(() => {
-		const cleanup = () => {
-			clearTimeout(likeStreakTimer);
-			clearTimeout(bookmarkHintTimer);
-		};
-		if (document.querySelector('script[data-snapwidget]')) return cleanup;
-
-		const script = document.createElement('script');
-		script.src = 'https://snapwidget.com/js/snapwidget.js';
-		script.dataset.snapwidget = '';
-		document.head.append(script);
-		return cleanup;
+	onMount(() => () => {
+		clearTimeout(likeStreakTimer);
+		clearTimeout(bookmarkHintTimer);
 	});
 </script>
 
@@ -254,8 +335,11 @@
 <div class="my-40 space-x">
 	<Title title={data.title} />
 
-	<div class="mb-24 overflow-hidden border border-[#fff] rounded-xl border-solid bg-[#000]">
-		<div class="flex items-center gap-3 px-4 py-3">
+	<div
+		bind:this={postCard}
+		class="mb-24 overflow-hidden border border-[#fff] rounded-xl border-solid bg-[#000] -mt-12"
+	>
+		<div class="flex flex-wrap items-center gap-x-3 px-4 py-3">
 			<img
 				src={logoImg}
 				alt="Cyber@UCI logo"
@@ -271,73 +355,63 @@
 			>
 				socialmedia@cyberuci
 			</a>
-			<span class="type-label text-graydark-11" aria-hidden="true">•</span>
-			<a
-				bind:this={instagramLink}
-				class="flex items-center gap-3 px-4 py-3 type-label text-bluedark-11 font-600 decoration-none visited:text-bluedark-11 hover:underline"
-				href={INSTAGRAM_URL}
-				target="_blank"
-				rel="noopener noreferrer"
-			>
-				<div>Follow</div>
-				<svg
-					class="mr-2 size-4"
-					bind:this={instagramIcon}
-					viewBox="0 0 24 24"
-					fill="currentColor"
-					aria-hidden="true"
+			{#each followLinks as link, i (link.name)}
+				<span class="type-label text-graydark-11" aria-hidden="true">•</span>
+				<a
+					bind:this={followLinkEls[i]}
+					class="flex items-center gap-3 px-4 py-3 type-label text-bluedark-11 font-600 decoration-none visited:text-bluedark-11 hover:underline"
+					href={link.href}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label="Follow Cyber@UCI on {link.name}"
 				>
-					<path d={siInstagram.path} />
-				</svg>
-			</a>
-
-			<span class="type-label text-graydark-11" aria-hidden="true">•</span>
-			<a
-				bind:this={tiktokLink}
-				class="flex items-center gap-3 px-4 py-3 type-label text-bluedark-11 font-600 decoration-none visited:text-bluedark-11 hover:underline"
-				href={TIKTOK_URL}
-				target="_blank"
-				rel="noopener noreferrer"
-			>
-				<div>Follow</div>
-				<svg
-					class="mr-2 size-4"
-					bind:this={tiktokIcon}
-					viewBox="0 0 24 24"
-					fill="currentColor"
-					aria-hidden="true"
-				>
-					<path d={siTiktok.path} />
-				</svg>
-			</a>
+					<div>Follow</div>
+					<svg
+						class="mr-2 size-4"
+						bind:this={followIconEls[i]}
+						viewBox="0 0 24 24"
+						fill="currentColor"
+						aria-hidden="true"
+					>
+						<path d={link.icon} />
+					</svg>
+				</a>
+			{/each}
 		</div>
 
-		<div class="relative px-4">
-			{#if liked}
-				{#key heartBurst}
-					<div class="heart-overlay" aria-hidden="true">
-						{#each Array(3), i (i)}
-							<div class="heart-cell">
-								<Heart
-									size={burstHeartSize}
-									color={BLUE}
-									fill={BLUE}
-									class="heart-pop"
-									style="animation-delay: {i * 60}ms"
-								/>
-							</div>
-						{/each}
-					</div>
-				{/key}
-			{/if}
-			<iframe
-				src="https://snapwidget.com/embed/1132106"
-				class="snapwidget-widget"
-				frameborder="0"
-				scrolling="no"
-				style="border:none; overflow:hidden;  width:100%; "
-				title="Posts from Instagram"
-			></iframe>
+		<div class="px-4">
+			<!-- Reel row width is capped by viewport height so the whole post card fits on screen; hearts overlay this same box -->
+			<div class="reels relative mx-auto" style:--reel-count={reels.length}>
+				{#if liked}
+					{#key heartBurst}
+						<div class="heart-overlay" aria-hidden="true">
+							{#each reels, i (i)}
+								<div class="heart-cell">
+									<Heart
+										size={burstHeartSize}
+										color={BLUE}
+										fill={BLUE}
+										class="heart-pop"
+										style="animation-delay: {i * 60}ms"
+									/>
+								</div>
+							{/each}
+						</div>
+					{/key}
+				{/if}
+				<div class="reel-grid">
+					{#each reels as reel, i (i)}
+						<a
+							class="block aspect-[9/16] overflow-hidden"
+							href={reel.href}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<img src={reel.src} alt={reel.alt} class="h-full w-full object-cover" />
+						</a>
+					{/each}
+				</div>
+			</div>
 		</div>
 
 		<div class="flex items-center justify-between px-4 pt-4">
@@ -440,62 +514,35 @@
 			<ChartNoAxesColumn size={18} />
 			<h2 class="m-0 type-label font-550">OUR METRICS</h2>
 		</div>
-		<div class="max-w-prose w-full lg:col-start-5 lg:col-end-17 space-y-4">
-			<div class="h-24 flex items-center gap-4 bg-blue-4 px-6 type-heading-1 text-blue-11">
-				<a
-					class="metric-link"
-					href="https://discord.cyberuci.com/"
-					target="_blank"
-					rel="noopener noreferrer"
-					aria-label="Cyber@UCI on Discord"
-				>
-					<svg class="size-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-						<path d={siDiscord.path} />
-					</svg>
-				</a>
-				<span><span class="sr-only">Discord: </span>1,000 members</span>
+		<div class="w-full lg:col-start-5 lg:col-end-17">
+			<!-- Chart area: left border is the y-axis, bottom border is the x-axis -->
+			<div class="border-current border-b-2 border-l-2 py-3 space-y-3">
+				{#each metrics as metric (metric.name)}
+					<div
+						class="metric-bar h-12 flex items-center gap-3 rounded-lg px-4 {metric.colors}"
+						style:--bar-width="{(metric.count / maxMetricCount) * 100}%"
+					>
+						<a
+							class="metric-link"
+							href={metric.href}
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label="Cyber@UCI on {metric.name}"
+						>
+							<svg class="size-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+								<path d={metric.icon} />
+							</svg>
+						</a>
+						<span class="whitespace-nowrap type-body-2"
+							><span class="sr-only">{metric.name}: </span>{metric.count.toLocaleString(
+								'en-US'
+							)}<span class="sr-only"> {metric.unit}</span></span
+						>
+					</div>
+				{/each}
 			</div>
-			<div class="h-24 flex items-center gap-4 bg-blue-6 px-6 type-heading-1 text-blue-9">
-				<a
-					class="metric-link"
-					href="https://www.linkedin.com/company/cyber-uci/posts/"
-					target="_blank"
-					rel="noopener noreferrer"
-					aria-label="Cyber@UCI on LinkedIn"
-				>
-					<svg class="size-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-						<path d={siLinkedin.path} />
-					</svg>
-				</a>
-				<span><span class="sr-only">LinkedIn: </span>1,000 followers</span>
-			</div>
-			<div class="h-24 flex items-center gap-4 bg-blue-9 px-6 type-heading-1 text-blue-6">
-				<a
-					class="metric-link"
-					href={TIKTOK_URL}
-					target="_blank"
-					rel="noopener noreferrer"
-					aria-label="Cyber@UCI on TikTok"
-				>
-					<svg class="size-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-						<path d={siTiktok.path} />
-					</svg>
-				</a>
-				<span><span class="sr-only">TikTok: </span>1,000 followers</span>
-			</div>
-			<div class="h-24 flex items-center gap-4 bg-blue-12 px-6 type-heading-1 text-blue-3">
-				<a
-					class="metric-link"
-					href={INSTAGRAM_URL}
-					target="_blank"
-					rel="noopener noreferrer"
-					aria-label="Cyber@UCI on Instagram"
-				>
-					<svg class="size-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-						<path d={siInstagram.path} />
-					</svg>
-				</a>
-				<span><span class="sr-only">Instagram: </span>1,000 followers</span>
+			<div class="pt-2 text-center text-base font-550 font-sans" aria-hidden="true">
+				FOLLOWERS / MEMBERS
 			</div>
 		</div>
 	</div>
@@ -505,26 +552,45 @@
 			<Workflow size={18} />
 			<h2 class="m-0 type-label font-550">OUR PROCESS</h2>
 		</div>
-		{#if processSteps.length > 0}
-			<div class="process-content w-full lg:col-start-5 lg:col-end-17">
+	</div>
+
+	{#if processSteps.length > 0}
+		<div class="process-content grid mt-6 w-full items-stretch gap-6 lg:grid-cols-3">
+			<div
+				class="instagram-reel-space flex items-center justify-center overflow-hidden border border-gray-6 rounded-lg border-dashed dark:border-graydark-6"
+			>
+				<img src={testReelImg} alt="Instagram Reel" class="h-full w-full object-cover" />
+			</div>
+			<div class="lg:col-span-2">
 				<div
-					class="aspect-video flex items-center justify-center overflow-hidden border border-gray-6 rounded-lg border-dashed dark:border-graydark-6"
+					class="process-graphic-area grid gap-6 overflow-hidden border border-gray-6 rounded-lg border-dashed p-6 md:grid-cols-2 dark:border-graydark-6"
 					aria-live="polite"
 					aria-atomic="true"
 				>
-					{#if selectedProcessGraphic}
-						<img
-							src={selectedProcessGraphic.src}
-							alt={selectedProcessGraphic.alt}
-							class="h-full w-full object-contain"
-						/>
-					{:else}
-						<p class="m-0 type-label text-2">
-							{processSteps[selectedProcessStep].title} graphic coming soon
-						</p>
-					{/if}
+					{#key selectedProcessStep}
+						<div class="process-slide flex flex-col justify-center gap-4">
+							<p class="m-0 type-label text-blue-9 font-550">
+								STEP {selectedProcessStep + 1} / {processSteps.length}
+							</p>
+							<h3 class="m-0 type-heading-1">{selectedStep.title}</h3>
+							<p class="m-0 type-body-2 text-2">{selectedStep.description}</p>
+						</div>
+						<div
+							class="process-slide min-h-64 flex items-center justify-center overflow-hidden rounded-lg bg-gray-3 dark:bg-graydark-3"
+						>
+							{#if selectedStep.image}
+								<img
+									src={selectedStep.image.src}
+									alt={selectedStep.image.alt}
+									class="h-full w-full object-cover"
+								/>
+							{:else}
+								<p class="m-0 type-label text-2">Photo coming soon</p>
+							{/if}
+						</div>
+					{/key}
 				</div>
-				<div class="process-timeline px-2 py-4">
+				<div class="process-timeline py-4">
 					<div
 						class="w-full flex items-center"
 						style:--step-count={processSteps.length}
@@ -534,15 +600,15 @@
 						{#each processSteps as step, index (step.title)}
 							<button
 								type="button"
-								class="process-step text-white flex flex-shrink-0 items-center justify-center border-2 border-blue-1 rounded-full border-solid type-label"
-								class:process-next={index === selectedProcessStep + 1}
+								class="process-step text-white hexagon flex flex-shrink-0 items-center justify-center border-none type-label"
+								class:process-pulse={index === selectedProcessStep}
 								class:bg-blue-12={index === selectedProcessStep}
 								class:bg-blue-9={index !== selectedProcessStep}
 								aria-label={step.title}
 								aria-pressed={index === selectedProcessStep}
 								onclick={() => (selectedProcessStep = index)}
 							>
-								<span class="process-step-number">{index + 1}</span>
+								<span class="process-step-number text-white">{index + 1}</span>
 							</button>
 							{#if index < processSteps.length - 1}
 								<div class="h-1 min-w-0 flex-1 bg-blue-7" aria-hidden="true"></div>
@@ -551,20 +617,78 @@
 					</div>
 				</div>
 			</div>
-		{/if}
-	</div>
+		</div>
+	{/if}
 </div>
 
 <style>
 	.process-content {
-		max-width: 97.5ch;
+		max-width: none;
+	}
+
+	.process-content > div:last-child {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+	}
+
+	.process-graphic-area {
+		min-height: 500px;
+		flex: 1;
+		width: 100%;
+	}
+
+	.instagram-reel-space {
+		aspect-ratio: 9 / 16;
+		min-height: 600px;
 	}
 
 	.process-step {
-		width: min(3rem, 100% / var(--step-count));
-		aspect-ratio: 1;
+		/* Regular hexagon: height = width × 2/√3, so all six sides are equal */
+		width: 3rem;
+		height: calc(3rem * 1.1547);
 		padding: 0;
+		/* Uses the standalone `scale` property so hover stacks with the pulse's `transform` */
+		transition:
+			scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+			filter 0.2s ease;
 		cursor: pointer;
+		clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border: none;
+	}
+
+	.process-step.hexagon {
+		border-radius: 0;
+	}
+
+	.process-step-number {
+		color: white;
+		transition: scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+	}
+
+	.process-step:hover,
+	.process-step:focus-visible {
+		scale: 1.3;
+		filter: brightness(1.25);
+	}
+
+	.process-step:hover .process-step-number,
+	.process-step:focus-visible .process-step-number {
+		scale: 1.15;
+	}
+
+	.process-slide {
+		animation: slide-in 0.35s ease-out;
+	}
+
+	@keyframes slide-in {
+		from {
+			opacity: 0;
+			translate: 0 0.5rem;
+		}
 	}
 
 	.process-step:focus-visible {
@@ -573,11 +697,11 @@
 	}
 
 	.process-next {
-		animation: process-pulse 2s ease-in-out infinite;
+		animation: process-pulse 1s ease-in-out infinite;
 	}
 
-	.process-next .process-step-number {
-		animation: process-pulse 2s ease-in-out infinite;
+	.process-pulse {
+		animation: process-pulse 1.5s ease-in-out infinite;
 	}
 
 	@keyframes process-pulse {
@@ -586,8 +710,15 @@
 			transform: scale(1);
 		}
 		50% {
-			transform: scale(1.1);
+			transform: scale(1.25);
 		}
+	}
+
+	.metric-bar {
+		width: var(--bar-width);
+		/* Never shrink below what this bar's own icon + label need */
+		min-width: fit-content;
+		max-width: 100%;
 	}
 
 	.metric-link {
@@ -604,11 +735,16 @@
 
 	@media (prefers-reduced-motion: reduce) {
 		.process-next,
-		.process-next .process-step-number {
+		.process-pulse,
+		.process-next .process-step-number,
+		.process-pulse .process-step-number,
+		.process-slide {
 			animation: none;
 		}
 
-		.metric-link {
+		.metric-link,
+		.process-step,
+		.process-step-number {
 			transition: none;
 		}
 	}
@@ -673,12 +809,27 @@
 		}
 	}
 
+	.reels {
+		--reel-gap: 1.5rem;
+		/* ~18rem covers the card header, action row, caption and padding */
+		max-width: calc(
+			(100svh - 18rem) * 9 / 16 * var(--reel-count) + (var(--reel-count) - 1) * var(--reel-gap)
+		);
+	}
+
+	.reel-grid {
+		display: grid;
+		grid-template-columns: repeat(var(--reel-count), 1fr);
+		gap: var(--reel-gap);
+	}
+
 	.heart-overlay {
 		position: absolute;
-		inset: 0 1rem;
+		inset: 0;
+		column-gap: var(--reel-gap);
 		z-index: 10;
 		display: grid;
-		grid-template-columns: repeat(3, 1fr);
+		grid-template-columns: repeat(var(--reel-count), 1fr);
 		grid-template-rows: 1fr;
 		pointer-events: none;
 	}
