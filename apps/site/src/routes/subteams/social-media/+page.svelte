@@ -1,11 +1,13 @@
 <script lang="ts">
 	import type { PageData } from './$types';
+	import type { MetricPlatform } from './+page.server';
 	import { onMount } from 'svelte';
 	import Title from '$lib/common/components/Title.svelte';
 	import {
 		BadgeQuestionMark,
 		Bookmark,
 		ChartNoAxesColumn,
+		ExternalLink,
 		Heart,
 		MessageCircle,
 		Repeat2,
@@ -13,7 +15,7 @@
 		Workflow
 	} from 'lucide-svelte';
 	import logoImg from '../social-media/logo.png';
-	import testReelImg from '../social-media/Test Reel.png';
+	import reelVideo from '../social-media/snapgram.io_8pbsia0vrzkb.mp4';
 	import { siDiscord, siInstagram, siLinkedin, siTiktok } from 'simple-icons';
 
 	interface Props {
@@ -23,25 +25,40 @@
 	let { data }: Props = $props();
 
 	const INSTAGRAM_URL = 'https://www.instagram.com/cyberuci/';
-	const TIKTOK_URL = 'https://www.tiktok.com/@cyberuci';
-	const LINKEDIN_URL = 'https://www.linkedin.com/company/cyber-uci/posts/';
-	const DISCORD_URL = 'https://discord.cyberuci.com/';
+	// Name, link and logo for each platform; metrics from Sanity pick theirs by platform key
+	const platforms: Record<MetricPlatform, { name: string; href: string; icon: string }> = {
+		instagram: { name: 'Instagram', href: INSTAGRAM_URL, icon: siInstagram.path },
+		tiktok: { name: 'TikTok', href: 'https://www.tiktok.com/@cyberuci', icon: siTiktok.path },
+		linkedin: {
+			name: 'LinkedIn',
+			href: 'https://www.linkedin.com/company/cyber-uci/posts/',
+			icon: siLinkedin.path
+		},
+		discord: { name: 'Discord', href: 'https://discord.cyberuci.com/', icon: siDiscord.path }
+	};
 	// "Follow" links in the post card header; the send-plane also visits each of these in order
 	const followLinks = [
-		{ name: 'Instagram', href: INSTAGRAM_URL, icon: siInstagram.path },
-		{ name: 'TikTok', href: TIKTOK_URL, icon: siTiktok.path },
-		{ name: 'LinkedIn', href: LINKEDIN_URL, icon: siLinkedin.path },
-		{ name: 'Discord', href: DISCORD_URL, icon: siDiscord.path }
+		platforms.instagram,
+		platforms.tiktok,
+		platforms.linkedin,
+		platforms.discord
 	];
 	const iconClass = 'cursor-pointer text-[#fff] transition-colors hover:text-bluedark-11';
 	const BLUE = '#3b82f6';
-	// Placeholder reels shown in the post card — swap in real thumbnails and reel links.
-	const reels = [
-		{ src: testReelImg, alt: 'Cyber@UCI reel', href: INSTAGRAM_URL },
-		{ src: testReelImg, alt: 'Cyber@UCI reel', href: INSTAGRAM_URL },
-		{ src: testReelImg, alt: 'Cyber@UCI reel', href: INSTAGRAM_URL },
-		{ src: testReelImg, alt: 'Cyber@UCI reel', href: INSTAGRAM_URL }
-	];
+	// Reels in the post card are edited in Sanity Studio → Social Media Page → Reels.
+	// Until any are uploaded, four copies of the local placeholder video are shown.
+	const reels = $derived(
+		(data.reels.length > 0
+			? data.reels
+			: Array.from({ length: 4 }, () => ({ videoUrl: reelVideo, link: null }))
+		).map((r, i) => ({ src: r.videoUrl, link: r.link, label: `Cyber@UCI reel ${i + 1}` }))
+	);
+	// Only one video on the page plays at a time: starting one pauses every other.
+	function pauseOtherVideos(e: Event) {
+		for (const video of document.querySelectorAll('video')) {
+			if (video !== e.currentTarget) video.pause();
+		}
+	}
 	// Bar widths scale relative to the largest count; bars are shown largest first.
 	// Colors are assigned by rank so the gradient always runs dark (top) → light (bottom).
 	const metricColors = [
@@ -50,32 +67,19 @@
 		'bg-blue-6 text-blue-9',
 		'bg-blue-4 text-blue-11'
 	];
-	const metrics = [
-		{
-			name: 'Discord',
-			count: 1368,
-			unit: 'members',
-			href: DISCORD_URL,
-			icon: siDiscord.path
-		},
-		{
-			name: 'LinkedIn',
-			count: 98,
-			unit: 'followers',
-			href: LINKEDIN_URL,
-			icon: siLinkedin.path
-		},
-		{
-			name: 'Instagram',
-			count: 1080,
-			unit: 'followers',
-			href: INSTAGRAM_URL,
-			icon: siInstagram.path
-		}
-	]
-		.sort((a, b) => b.count - a.count)
-		.map((m, i) => ({ ...m, colors: metricColors[i % metricColors.length] }));
-	const maxMetricCount = Math.max(...metrics.map((m) => m.count));
+	// Counts are edited in Sanity Studio → Social Media Page → Metrics
+	const metrics = $derived(
+		[...data.metrics]
+			.sort((a, b) => b.count - a.count)
+			.map((m, i) => ({
+				...platforms[m.platform],
+				count: m.count,
+				unit: m.unit,
+				colors: metricColors[i % metricColors.length]
+			}))
+	);
+	// `|| 1` avoids dividing by zero if every count is 0
+	const maxMetricCount = $derived(Math.max(...metrics.map((m) => m.count)) || 1);
 	// Placeholder copy — replace with the team's real process. Add `image: { src, alt }` to a step
 	// (import the file at the top) to fill its picture slot.
 	const processSteps: {
@@ -401,14 +405,29 @@
 				{/if}
 				<div class="reel-grid">
 					{#each reels as reel, i (i)}
-						<a
-							class="block aspect-[9/16] overflow-hidden"
-							href={reel.href}
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							<img src={reel.src} alt={reel.alt} class="h-full w-full object-cover" />
-						</a>
+						<div class="relative">
+							<video
+								class="block aspect-[9/16] w-full rounded-lg bg-[#000] object-cover"
+								src={reel.src}
+								aria-label={reel.label}
+								controls
+								playsinline
+								preload="metadata"
+								onplay={pauseOtherVideos}
+							></video>
+							{#if reel.link}
+								<!-- Top-right so it stays clear of the native controls along the bottom -->
+								<a
+									class="reel-link absolute right-2 top-2 z-20 flex items-center justify-center rounded-full bg-[#000]/60 p-2 text-[#fff]"
+									href={reel.link}
+									target="_blank"
+									rel="noopener noreferrer"
+									aria-label="Open {reel.label} in a new tab"
+								>
+									<ExternalLink size={16} />
+								</a>
+							{/if}
+						</div>
 					{/each}
 				</div>
 			</div>
@@ -559,7 +578,15 @@
 			<div
 				class="instagram-reel-space flex items-center justify-center overflow-hidden border border-gray-6 rounded-lg border-dashed dark:border-graydark-6"
 			>
-				<img src={testReelImg} alt="Instagram Reel" class="h-full w-full object-cover" />
+				<video
+					class="h-full w-full object-cover"
+					src={reelVideo}
+					aria-label="Cyber@UCI reel"
+					controls
+					playsinline
+					preload="metadata"
+					onplay={pauseOtherVideos}
+				></video>
 			</div>
 			<div class="lg:col-span-2">
 				<div
@@ -821,6 +848,18 @@
 		display: grid;
 		grid-template-columns: repeat(var(--reel-count), 1fr);
 		gap: var(--reel-gap);
+	}
+
+	.reel-link {
+		transition:
+			background-color 0.2s ease,
+			scale 0.2s ease;
+	}
+
+	.reel-link:hover,
+	.reel-link:focus-visible {
+		background-color: rgb(0 0 0 / 0.85);
+		scale: 1.1;
 	}
 
 	.heart-overlay {

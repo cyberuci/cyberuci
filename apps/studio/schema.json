@@ -482,6 +482,43 @@
 				},
 				"optional": false
 			},
+			"applicationAnnouncement": {
+				"type": "objectAttribute",
+				"value": {
+					"type": "object",
+					"attributes": {
+						"enabled": {
+							"type": "objectAttribute",
+							"value": {
+								"type": "boolean"
+							},
+							"optional": false
+						},
+						"opensAt": {
+							"type": "objectAttribute",
+							"value": {
+								"type": "string"
+							},
+							"optional": false
+						},
+						"closesAt": {
+							"type": "objectAttribute",
+							"value": {
+								"type": "string"
+							},
+							"optional": false
+						},
+						"link": {
+							"type": "objectAttribute",
+							"value": {
+								"type": "string"
+							},
+							"optional": false
+						}
+					}
+				},
+				"optional": true
+			},
 			"socials": {
 				"type": "objectAttribute",
 				"value": {
@@ -1004,6 +1041,75 @@
 							},
 							"optional": false
 						},
+						"image": {
+							"type": "objectAttribute",
+							"value": {
+								"type": "object",
+								"attributes": {
+									"asset": {
+										"type": "objectAttribute",
+										"value": {
+											"type": "object",
+											"attributes": {
+												"_ref": {
+													"type": "objectAttribute",
+													"value": {
+														"type": "string"
+													}
+												},
+												"_type": {
+													"type": "objectAttribute",
+													"value": {
+														"type": "string",
+														"value": "reference"
+													}
+												},
+												"_weak": {
+													"type": "objectAttribute",
+													"value": {
+														"type": "boolean"
+													},
+													"optional": true
+												}
+											},
+											"dereferencesTo": "sanity.imageAsset"
+										},
+										"optional": true
+									},
+									"media": {
+										"type": "objectAttribute",
+										"value": {
+											"type": "unknown"
+										},
+										"optional": true
+									},
+									"hotspot": {
+										"type": "objectAttribute",
+										"value": {
+											"type": "inline",
+											"name": "sanity.imageHotspot"
+										},
+										"optional": true
+									},
+									"crop": {
+										"type": "objectAttribute",
+										"value": {
+											"type": "inline",
+											"name": "sanity.imageCrop"
+										},
+										"optional": true
+									},
+									"_type": {
+										"type": "objectAttribute",
+										"value": {
+											"type": "string",
+											"value": "image"
+										}
+									}
+								}
+							},
+							"optional": true
+						},
 						"graduationTerm": {
 							"type": "objectAttribute",
 							"value": {
@@ -1486,6 +1592,13 @@
 				}
 			},
 			"title": {
+				"type": "objectAttribute",
+				"value": {
+					"type": "string"
+				},
+				"optional": true
+			},
+			"description": {
 				"type": "objectAttribute",
 				"value": {
 					"type": "string"
@@ -2699,7 +2812,7 @@
 		}
 	},
 	{
-		"name": "contactPage",
+		"name": "competitionTeamsPage",
 		"type": "document",
 		"attributes": {
 			"_id": {
@@ -2712,7 +2825,7 @@
 				"type": "objectAttribute",
 				"value": {
 					"type": "string",
-					"value": "contactPage"
+					"value": "competitionTeamsPage"
 				}
 			},
 			"_createdAt": {
@@ -2733,56 +2846,170 @@
 					"type": "string"
 				}
 			},
-			"sections": {
+			"title": {
+				"type": "objectAttribute",
+				"value": {
+					"type": "string"
+				},
+				"optional": false
+			},
+			"teams": {
 				"type": "objectAttribute",
 				"value": {
 					"type": "array",
 					"of": {
 						"type": "object",
 						"attributes": {
-							"title": {
+							"name": {
 								"type": "objectAttribute",
 								"value": {
 									"type": "string"
 								},
 								"optional": false
+							},
+							"fullName": {
+								"type": "objectAttribute",
+								"value": {
+									"type": "string"
+								},
+								"optional": true
 							},
 							"description": {
-								"type": "objectAttribute",
-								"value": {
-									"type": "string"
-								},
-								"optional": false
-							},
-							"contacts": {
 								"type": "objectAttribute",
 								"value": {
 									"type": "array",
 									"of": {
 										"type": "object",
 										"attributes": {
-											"_ref": {
+											"children": {
 												"type": "objectAttribute",
 												"value": {
-													"type": "string"
-												}
+													"type": "array",
+													"of": {
+														"type": "object",
+														"attributes": {
+															"marks": {
+																"type": "objectAttribute",
+																"value": {
+																	"type": "array",
+																	"of": {
+																		"type": "string"
+																	}
+																},
+																"optional": true
+															},
+															"text": {
+																"type": "objectAttribute",
+																"value": {
+																	"type": "string"
+																},
+																"optional": true
+															},
+															"_type": {
+																"type": "objectAttribute",
+																"value": {
+																	"type": "string",
+																	"value": "span"
+																}
+															}
+														},
+														"rest": {
+															"type": "object",
+															"attributes": {
+																"_key": {
+																	"type": "objectAttribute",
+																	"value": {
+																		"type": "string"
+																	}
+																}
+															}
+														}
+													}
+												},
+												"optional": true
+											},
+											"style": {
+												"type": "objectAttribute",
+												"value": {
+													"type": "union",
+													"of": [
+														{
+															"type": "string",
+															"value": "normal"
+														}
+													]
+												},
+												"optional": true
+											},
+											"listItem": {
+												"type": "objectAttribute",
+												"value": {
+													"type": "union",
+													"of": [
+														{
+															"type": "string",
+															"value": "bullet"
+														},
+														{
+															"type": "string",
+															"value": "number"
+														}
+													]
+												},
+												"optional": true
+											},
+											"markDefs": {
+												"type": "objectAttribute",
+												"value": {
+													"type": "array",
+													"of": {
+														"type": "object",
+														"attributes": {
+															"href": {
+																"type": "objectAttribute",
+																"value": {
+																	"type": "string"
+																},
+																"optional": false
+															},
+															"_type": {
+																"type": "objectAttribute",
+																"value": {
+																	"type": "string",
+																	"value": "link"
+																}
+															}
+														},
+														"rest": {
+															"type": "object",
+															"attributes": {
+																"_key": {
+																	"type": "objectAttribute",
+																	"value": {
+																		"type": "string"
+																	}
+																}
+															}
+														}
+													}
+												},
+												"optional": true
+											},
+											"level": {
+												"type": "objectAttribute",
+												"value": {
+													"type": "number"
+												},
+												"optional": true
 											},
 											"_type": {
 												"type": "objectAttribute",
 												"value": {
 													"type": "string",
-													"value": "reference"
+													"value": "block"
 												}
-											},
-											"_weak": {
-												"type": "objectAttribute",
-												"value": {
-													"type": "boolean"
-												},
-												"optional": true
 											}
 										},
-										"dereferencesTo": "person",
 										"rest": {
 											"type": "object",
 											"attributes": {
@@ -2796,13 +3023,13 @@
 										}
 									}
 								},
-								"optional": true
+								"optional": false
 							},
 							"_type": {
 								"type": "objectAttribute",
 								"value": {
 									"type": "string",
-									"value": "section"
+									"value": "team"
 								}
 							}
 						},
@@ -2820,6 +3047,356 @@
 					}
 				},
 				"optional": true
+			},
+			"comingSoon": {
+				"type": "objectAttribute",
+				"value": {
+					"type": "string"
+				},
+				"optional": false
+			}
+		}
+	},
+	{
+		"name": "infrastructurePage",
+		"type": "document",
+		"attributes": {
+			"_id": {
+				"type": "objectAttribute",
+				"value": {
+					"type": "string"
+				}
+			},
+			"_type": {
+				"type": "objectAttribute",
+				"value": {
+					"type": "string",
+					"value": "infrastructurePage"
+				}
+			},
+			"_createdAt": {
+				"type": "objectAttribute",
+				"value": {
+					"type": "string"
+				}
+			},
+			"_updatedAt": {
+				"type": "objectAttribute",
+				"value": {
+					"type": "string"
+				}
+			},
+			"_rev": {
+				"type": "objectAttribute",
+				"value": {
+					"type": "string"
+				}
+			},
+			"title": {
+				"type": "objectAttribute",
+				"value": {
+					"type": "string"
+				},
+				"optional": false
+			},
+			"intro": {
+				"type": "objectAttribute",
+				"value": {
+					"type": "string"
+				},
+				"optional": false
+			},
+			"comingSoon": {
+				"type": "objectAttribute",
+				"value": {
+					"type": "string"
+				},
+				"optional": false
+			}
+		}
+	},
+	{
+		"name": "socialMediaPage",
+		"type": "document",
+		"attributes": {
+			"_id": {
+				"type": "objectAttribute",
+				"value": {
+					"type": "string"
+				}
+			},
+			"_type": {
+				"type": "objectAttribute",
+				"value": {
+					"type": "string",
+					"value": "socialMediaPage"
+				}
+			},
+			"_createdAt": {
+				"type": "objectAttribute",
+				"value": {
+					"type": "string"
+				}
+			},
+			"_updatedAt": {
+				"type": "objectAttribute",
+				"value": {
+					"type": "string"
+				}
+			},
+			"_rev": {
+				"type": "objectAttribute",
+				"value": {
+					"type": "string"
+				}
+			},
+			"title": {
+				"type": "objectAttribute",
+				"value": {
+					"type": "string"
+				},
+				"optional": false
+			},
+			"intro": {
+				"type": "objectAttribute",
+				"value": {
+					"type": "string"
+				},
+				"optional": false
+			},
+			"comingSoon": {
+				"type": "objectAttribute",
+				"value": {
+					"type": "string"
+				},
+				"optional": false
+			},
+			"metrics": {
+				"type": "objectAttribute",
+				"value": {
+					"type": "array",
+					"of": {
+						"type": "object",
+						"attributes": {
+							"platform": {
+								"type": "objectAttribute",
+								"value": {
+									"type": "union",
+									"of": [
+										{
+											"type": "string",
+											"value": "discord"
+										},
+										{
+											"type": "string",
+											"value": "instagram"
+										},
+										{
+											"type": "string",
+											"value": "linkedin"
+										},
+										{
+											"type": "string",
+											"value": "tiktok"
+										}
+									]
+								},
+								"optional": false
+							},
+							"count": {
+								"type": "objectAttribute",
+								"value": {
+									"type": "number"
+								},
+								"optional": false
+							},
+							"unit": {
+								"type": "objectAttribute",
+								"value": {
+									"type": "union",
+									"of": [
+										{
+											"type": "string",
+											"value": "followers"
+										},
+										{
+											"type": "string",
+											"value": "members"
+										}
+									]
+								},
+								"optional": false
+							},
+							"_type": {
+								"type": "objectAttribute",
+								"value": {
+									"type": "string",
+									"value": "metric"
+								}
+							}
+						},
+						"rest": {
+							"type": "object",
+							"attributes": {
+								"_key": {
+									"type": "objectAttribute",
+									"value": {
+										"type": "string"
+									}
+								}
+							}
+						}
+					}
+				},
+				"optional": true
+			},
+			"reels": {
+				"type": "objectAttribute",
+				"value": {
+					"type": "array",
+					"of": {
+						"type": "object",
+						"attributes": {
+							"video": {
+								"type": "objectAttribute",
+								"value": {
+									"type": "object",
+									"attributes": {
+										"asset": {
+											"type": "objectAttribute",
+											"value": {
+												"type": "object",
+												"attributes": {
+													"_ref": {
+														"type": "objectAttribute",
+														"value": {
+															"type": "string"
+														}
+													},
+													"_type": {
+														"type": "objectAttribute",
+														"value": {
+															"type": "string",
+															"value": "reference"
+														}
+													},
+													"_weak": {
+														"type": "objectAttribute",
+														"value": {
+															"type": "boolean"
+														},
+														"optional": true
+													}
+												},
+												"dereferencesTo": "sanity.fileAsset"
+											},
+											"optional": true
+										},
+										"media": {
+											"type": "objectAttribute",
+											"value": {
+												"type": "unknown"
+											},
+											"optional": true
+										},
+										"_type": {
+											"type": "objectAttribute",
+											"value": {
+												"type": "string",
+												"value": "file"
+											}
+										}
+									}
+								},
+								"optional": false
+							},
+							"link": {
+								"type": "objectAttribute",
+								"value": {
+									"type": "string"
+								},
+								"optional": true
+							},
+							"_type": {
+								"type": "objectAttribute",
+								"value": {
+									"type": "string",
+									"value": "reel"
+								}
+							}
+						},
+						"rest": {
+							"type": "object",
+							"attributes": {
+								"_key": {
+									"type": "objectAttribute",
+									"value": {
+										"type": "string"
+									}
+								}
+							}
+						}
+					}
+				},
+				"optional": true
+			}
+		}
+	},
+	{
+		"name": "webPage",
+		"type": "document",
+		"attributes": {
+			"_id": {
+				"type": "objectAttribute",
+				"value": {
+					"type": "string"
+				}
+			},
+			"_type": {
+				"type": "objectAttribute",
+				"value": {
+					"type": "string",
+					"value": "webPage"
+				}
+			},
+			"_createdAt": {
+				"type": "objectAttribute",
+				"value": {
+					"type": "string"
+				}
+			},
+			"_updatedAt": {
+				"type": "objectAttribute",
+				"value": {
+					"type": "string"
+				}
+			},
+			"_rev": {
+				"type": "objectAttribute",
+				"value": {
+					"type": "string"
+				}
+			},
+			"title": {
+				"type": "objectAttribute",
+				"value": {
+					"type": "string"
+				},
+				"optional": false
+			},
+			"intro": {
+				"type": "objectAttribute",
+				"value": {
+					"type": "string"
+				},
+				"optional": false
+			},
+			"comingSoon": {
+				"type": "objectAttribute",
+				"value": {
+					"type": "string"
+				},
+				"optional": false
 			}
 		}
 	},
@@ -2871,6 +3448,342 @@
 					"type": "string"
 				},
 				"optional": false
+			},
+			"whatWeDo": {
+				"type": "objectAttribute",
+				"value": {
+					"type": "object",
+					"attributes": {
+						"heading": {
+							"type": "objectAttribute",
+							"value": {
+								"type": "string"
+							},
+							"optional": false
+						},
+						"body": {
+							"type": "objectAttribute",
+							"value": {
+								"type": "string"
+							},
+							"optional": false
+						},
+						"images": {
+							"type": "objectAttribute",
+							"value": {
+								"type": "object",
+								"attributes": {
+									"first": {
+										"type": "objectAttribute",
+										"value": {
+											"type": "object",
+											"attributes": {
+												"asset": {
+													"type": "objectAttribute",
+													"value": {
+														"type": "object",
+														"attributes": {
+															"_ref": {
+																"type": "objectAttribute",
+																"value": {
+																	"type": "string"
+																}
+															},
+															"_type": {
+																"type": "objectAttribute",
+																"value": {
+																	"type": "string",
+																	"value": "reference"
+																}
+															},
+															"_weak": {
+																"type": "objectAttribute",
+																"value": {
+																	"type": "boolean"
+																},
+																"optional": true
+															}
+														},
+														"dereferencesTo": "sanity.imageAsset"
+													},
+													"optional": true
+												},
+												"media": {
+													"type": "objectAttribute",
+													"value": {
+														"type": "unknown"
+													},
+													"optional": true
+												},
+												"hotspot": {
+													"type": "objectAttribute",
+													"value": {
+														"type": "inline",
+														"name": "sanity.imageHotspot"
+													},
+													"optional": true
+												},
+												"crop": {
+													"type": "objectAttribute",
+													"value": {
+														"type": "inline",
+														"name": "sanity.imageCrop"
+													},
+													"optional": true
+												},
+												"alt": {
+													"type": "objectAttribute",
+													"value": {
+														"type": "string"
+													},
+													"optional": false
+												},
+												"_type": {
+													"type": "objectAttribute",
+													"value": {
+														"type": "string",
+														"value": "image"
+													}
+												}
+											}
+										},
+										"optional": true
+									},
+									"second": {
+										"type": "objectAttribute",
+										"value": {
+											"type": "object",
+											"attributes": {
+												"asset": {
+													"type": "objectAttribute",
+													"value": {
+														"type": "object",
+														"attributes": {
+															"_ref": {
+																"type": "objectAttribute",
+																"value": {
+																	"type": "string"
+																}
+															},
+															"_type": {
+																"type": "objectAttribute",
+																"value": {
+																	"type": "string",
+																	"value": "reference"
+																}
+															},
+															"_weak": {
+																"type": "objectAttribute",
+																"value": {
+																	"type": "boolean"
+																},
+																"optional": true
+															}
+														},
+														"dereferencesTo": "sanity.imageAsset"
+													},
+													"optional": true
+												},
+												"media": {
+													"type": "objectAttribute",
+													"value": {
+														"type": "unknown"
+													},
+													"optional": true
+												},
+												"hotspot": {
+													"type": "objectAttribute",
+													"value": {
+														"type": "inline",
+														"name": "sanity.imageHotspot"
+													},
+													"optional": true
+												},
+												"crop": {
+													"type": "objectAttribute",
+													"value": {
+														"type": "inline",
+														"name": "sanity.imageCrop"
+													},
+													"optional": true
+												},
+												"alt": {
+													"type": "objectAttribute",
+													"value": {
+														"type": "string"
+													},
+													"optional": false
+												},
+												"_type": {
+													"type": "objectAttribute",
+													"value": {
+														"type": "string",
+														"value": "image"
+													}
+												}
+											}
+										},
+										"optional": true
+									},
+									"third": {
+										"type": "objectAttribute",
+										"value": {
+											"type": "object",
+											"attributes": {
+												"asset": {
+													"type": "objectAttribute",
+													"value": {
+														"type": "object",
+														"attributes": {
+															"_ref": {
+																"type": "objectAttribute",
+																"value": {
+																	"type": "string"
+																}
+															},
+															"_type": {
+																"type": "objectAttribute",
+																"value": {
+																	"type": "string",
+																	"value": "reference"
+																}
+															},
+															"_weak": {
+																"type": "objectAttribute",
+																"value": {
+																	"type": "boolean"
+																},
+																"optional": true
+															}
+														},
+														"dereferencesTo": "sanity.imageAsset"
+													},
+													"optional": true
+												},
+												"media": {
+													"type": "objectAttribute",
+													"value": {
+														"type": "unknown"
+													},
+													"optional": true
+												},
+												"hotspot": {
+													"type": "objectAttribute",
+													"value": {
+														"type": "inline",
+														"name": "sanity.imageHotspot"
+													},
+													"optional": true
+												},
+												"crop": {
+													"type": "objectAttribute",
+													"value": {
+														"type": "inline",
+														"name": "sanity.imageCrop"
+													},
+													"optional": true
+												},
+												"alt": {
+													"type": "objectAttribute",
+													"value": {
+														"type": "string"
+													},
+													"optional": false
+												},
+												"_type": {
+													"type": "objectAttribute",
+													"value": {
+														"type": "string",
+														"value": "image"
+													}
+												}
+											}
+										},
+										"optional": true
+									},
+									"fourth": {
+										"type": "objectAttribute",
+										"value": {
+											"type": "object",
+											"attributes": {
+												"asset": {
+													"type": "objectAttribute",
+													"value": {
+														"type": "object",
+														"attributes": {
+															"_ref": {
+																"type": "objectAttribute",
+																"value": {
+																	"type": "string"
+																}
+															},
+															"_type": {
+																"type": "objectAttribute",
+																"value": {
+																	"type": "string",
+																	"value": "reference"
+																}
+															},
+															"_weak": {
+																"type": "objectAttribute",
+																"value": {
+																	"type": "boolean"
+																},
+																"optional": true
+															}
+														},
+														"dereferencesTo": "sanity.imageAsset"
+													},
+													"optional": true
+												},
+												"media": {
+													"type": "objectAttribute",
+													"value": {
+														"type": "unknown"
+													},
+													"optional": true
+												},
+												"hotspot": {
+													"type": "objectAttribute",
+													"value": {
+														"type": "inline",
+														"name": "sanity.imageHotspot"
+													},
+													"optional": true
+												},
+												"crop": {
+													"type": "objectAttribute",
+													"value": {
+														"type": "inline",
+														"name": "sanity.imageCrop"
+													},
+													"optional": true
+												},
+												"alt": {
+													"type": "objectAttribute",
+													"value": {
+														"type": "string"
+													},
+													"optional": false
+												},
+												"_type": {
+													"type": "objectAttribute",
+													"value": {
+														"type": "string",
+														"value": "image"
+													}
+												}
+											}
+										},
+										"optional": true
+									}
+								}
+							},
+							"optional": true
+						}
+					}
+				},
+				"optional": true
 			},
 			"scanLog": {
 				"type": "objectAttribute",
@@ -2953,115 +3866,6 @@
 				},
 				"optional": false
 			},
-			"whatWeDo": {
-				"type": "objectAttribute",
-				"value": {
-					"type": "object",
-					"attributes": {
-						"heading": {
-							"type": "objectAttribute",
-							"value": {
-								"type": "string"
-							},
-							"optional": false
-						},
-						"symbol": {
-							"type": "objectAttribute",
-							"value": {
-								"type": "string"
-							},
-							"optional": true
-						},
-						"body": {
-							"type": "objectAttribute",
-							"value": {
-								"type": "array",
-								"of": {
-									"type": "string"
-								}
-							},
-							"optional": false
-						},
-						"image": {
-							"type": "objectAttribute",
-							"value": {
-								"type": "object",
-								"attributes": {
-									"asset": {
-										"type": "objectAttribute",
-										"value": {
-											"type": "object",
-											"attributes": {
-												"_ref": {
-													"type": "objectAttribute",
-													"value": {
-														"type": "string"
-													}
-												},
-												"_type": {
-													"type": "objectAttribute",
-													"value": {
-														"type": "string",
-														"value": "reference"
-													}
-												},
-												"_weak": {
-													"type": "objectAttribute",
-													"value": {
-														"type": "boolean"
-													},
-													"optional": true
-												}
-											},
-											"dereferencesTo": "sanity.imageAsset"
-										},
-										"optional": true
-									},
-									"media": {
-										"type": "objectAttribute",
-										"value": {
-											"type": "unknown"
-										},
-										"optional": true
-									},
-									"hotspot": {
-										"type": "objectAttribute",
-										"value": {
-											"type": "inline",
-											"name": "sanity.imageHotspot"
-										},
-										"optional": true
-									},
-									"crop": {
-										"type": "objectAttribute",
-										"value": {
-											"type": "inline",
-											"name": "sanity.imageCrop"
-										},
-										"optional": true
-									},
-									"alt": {
-										"type": "objectAttribute",
-										"value": {
-											"type": "string"
-										},
-										"optional": true
-									},
-									"_type": {
-										"type": "objectAttribute",
-										"value": {
-											"type": "string",
-											"value": "image"
-										}
-									}
-								}
-							},
-							"optional": true
-						}
-					}
-				},
-				"optional": false
-			},
 			"focusAreas": {
 				"type": "objectAttribute",
 				"value": {
@@ -3073,13 +3877,6 @@
 								"type": "string"
 							},
 							"optional": false
-						},
-						"symbol": {
-							"type": "objectAttribute",
-							"value": {
-								"type": "string"
-							},
-							"optional": true
 						},
 						"areas": {
 							"type": "objectAttribute",
@@ -3181,6 +3978,13 @@
 						"type": "object",
 						"attributes": {
 							"name": {
+								"type": "objectAttribute",
+								"value": {
+									"type": "string"
+								},
+								"optional": true
+							},
+							"link": {
 								"type": "objectAttribute",
 								"value": {
 									"type": "string"

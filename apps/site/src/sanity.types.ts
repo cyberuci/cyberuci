@@ -95,6 +95,12 @@ export type Info = {
 	_updatedAt: string;
 	_rev: string;
 	email: string;
+	applicationAnnouncement?: {
+		enabled: boolean;
+		opensAt: string;
+		closesAt: string;
+		link: string;
+	};
 	socials?: Array<{
 		platform: string;
 		link: string;
@@ -182,6 +188,18 @@ export type Alumni = {
 	_rev: string;
 	personal?: {
 		preferredName: string;
+		image?: {
+			asset?: {
+				_ref: string;
+				_type: 'reference';
+				_weak?: boolean;
+				[internalGroqTypeReferenceTo]?: 'sanity.imageAsset';
+			};
+			media?: unknown;
+			hotspot?: SanityImageHotspot;
+			crop?: SanityImageCrop;
+			_type: 'image';
+		};
 		graduationTerm: string;
 		majors?: Array<string>;
 	};
@@ -254,6 +272,7 @@ export type FundraiserPage = {
 	_updatedAt: string;
 	_rev: string;
 	title?: string;
+	description?: string;
 	startDate?: string;
 	endDate?: string;
 	poster?: {
@@ -428,25 +447,93 @@ export type CorporatePage = {
 	}>;
 };
 
-export type ContactPage = {
+export type CompetitionTeamsPage = {
 	_id: string;
-	_type: 'contactPage';
+	_type: 'competitionTeamsPage';
 	_createdAt: string;
 	_updatedAt: string;
 	_rev: string;
-	sections?: Array<{
-		title: string;
-		description: string;
-		contacts?: Array<{
-			_ref: string;
-			_type: 'reference';
-			_weak?: boolean;
+	title: string;
+	teams?: Array<{
+		name: string;
+		fullName?: string;
+		description: Array<{
+			children?: Array<{
+				marks?: Array<string>;
+				text?: string;
+				_type: 'span';
+				_key: string;
+			}>;
+			style?: 'normal';
+			listItem?: 'bullet' | 'number';
+			markDefs?: Array<{
+				href: string;
+				_type: 'link';
+				_key: string;
+			}>;
+			level?: number;
+			_type: 'block';
 			_key: string;
-			[internalGroqTypeReferenceTo]?: 'person';
 		}>;
-		_type: 'section';
+		_type: 'team';
 		_key: string;
 	}>;
+	comingSoon: string;
+};
+
+export type InfrastructurePage = {
+	_id: string;
+	_type: 'infrastructurePage';
+	_createdAt: string;
+	_updatedAt: string;
+	_rev: string;
+	title: string;
+	intro: string;
+	comingSoon: string;
+};
+
+export type SocialMediaPage = {
+	_id: string;
+	_type: 'socialMediaPage';
+	_createdAt: string;
+	_updatedAt: string;
+	_rev: string;
+	title: string;
+	intro: string;
+	comingSoon: string;
+	metrics?: Array<{
+		platform: 'discord' | 'instagram' | 'linkedin' | 'tiktok';
+		count: number;
+		unit: 'followers' | 'members';
+		_type: 'metric';
+		_key: string;
+	}>;
+	reels?: Array<{
+		video: {
+			asset?: {
+				_ref: string;
+				_type: 'reference';
+				_weak?: boolean;
+				[internalGroqTypeReferenceTo]?: 'sanity.fileAsset';
+			};
+			media?: unknown;
+			_type: 'file';
+		};
+		link?: string;
+		_type: 'reel';
+		_key: string;
+	}>;
+};
+
+export type WebPage = {
+	_id: string;
+	_type: 'webPage';
+	_createdAt: string;
+	_updatedAt: string;
+	_rev: string;
+	title: string;
+	intro: string;
+	comingSoon: string;
 };
 
 export type OutreachPage = {
@@ -457,6 +544,64 @@ export type OutreachPage = {
 	_rev: string;
 	title: string;
 	intro: string;
+	whatWeDo?: {
+		heading: string;
+		body: string;
+		images?: {
+			first?: {
+				asset?: {
+					_ref: string;
+					_type: 'reference';
+					_weak?: boolean;
+					[internalGroqTypeReferenceTo]?: 'sanity.imageAsset';
+				};
+				media?: unknown;
+				hotspot?: SanityImageHotspot;
+				crop?: SanityImageCrop;
+				alt: string;
+				_type: 'image';
+			};
+			second?: {
+				asset?: {
+					_ref: string;
+					_type: 'reference';
+					_weak?: boolean;
+					[internalGroqTypeReferenceTo]?: 'sanity.imageAsset';
+				};
+				media?: unknown;
+				hotspot?: SanityImageHotspot;
+				crop?: SanityImageCrop;
+				alt: string;
+				_type: 'image';
+			};
+			third?: {
+				asset?: {
+					_ref: string;
+					_type: 'reference';
+					_weak?: boolean;
+					[internalGroqTypeReferenceTo]?: 'sanity.imageAsset';
+				};
+				media?: unknown;
+				hotspot?: SanityImageHotspot;
+				crop?: SanityImageCrop;
+				alt: string;
+				_type: 'image';
+			};
+			fourth?: {
+				asset?: {
+					_ref: string;
+					_type: 'reference';
+					_weak?: boolean;
+					[internalGroqTypeReferenceTo]?: 'sanity.imageAsset';
+				};
+				media?: unknown;
+				hotspot?: SanityImageHotspot;
+				crop?: SanityImageCrop;
+				alt: string;
+				_type: 'image';
+			};
+		};
+	};
 	scanLog: {
 		header: string;
 		command: string;
@@ -469,40 +614,8 @@ export type OutreachPage = {
 			_key: string;
 		}>;
 	};
-	whatWeDo: {
-		heading: string;
-		symbol?: string;
-		body: Array<string>;
-		image?: {
-			asset?: {
-				_ref: string;
-				_type: 'reference';
-				_weak?: boolean;
-				[internalGroqTypeReferenceTo]?: 'sanity.imageAsset';
-			};
-			media?: unknown;
-			hotspot?: SanityImageHotspot;
-			crop?: SanityImageCrop;
-			alt?: string;
-			_type: 'image';
-		};
-		imageSecondary?: {
-			asset?: {
-				_ref: string;
-				_type: 'reference';
-				_weak?: boolean;
-				[internalGroqTypeReferenceTo]?: 'sanity.imageAsset';
-			};
-			media?: unknown;
-			hotspot?: SanityImageHotspot;
-			crop?: SanityImageCrop;
-			alt?: string;
-			_type: 'image';
-		};
-	};
 	focusAreas: {
 		heading: string;
-		symbol?: string;
 		areas: Array<{
 			tag: string;
 			title: string;
@@ -521,6 +634,7 @@ export type SubteamsPage = {
 	_rev: string;
 	subteams?: Array<{
 		name?: string;
+		link?: string;
 		description?: string;
 		_type: 'subteam';
 		_key: string;
@@ -877,7 +991,10 @@ export type AllSanitySchemaTypes =
 	| Resourcecopy
 	| FundraiserPage
 	| CorporatePage
-	| ContactPage
+	| CompetitionTeamsPage
+	| InfrastructurePage
+	| SocialMediaPage
+	| WebPage
 	| OutreachPage
 	| SubteamsPage
 	| AchievementsPage
@@ -990,15 +1107,24 @@ export type SocialsQueryResult = {
 	}> | null;
 } | null;
 
-// Source: ./src/routes/aif/+page.server.ts
-// Variable: aifSocialsQuery
-// Query: *[_type == 'info' && _id == "info"][0] {			socials		}
-export type AifSocialsQueryResult = {
-	socials: Array<{
-		platform: string;
+// Source: ./src/routes/+layout.server.ts
+// Variable: infoQuery
+// Query: *[_type == "info" && _id == "info"][0] {			email,			applicationAnnouncement {				enabled,				opensAt,				closesAt,				link			}		}
+export type InfoQueryResult = {
+	email: string;
+	applicationAnnouncement: {
+		enabled: boolean;
+		opensAt: string;
+		closesAt: string;
 		link: string;
-		_key: string;
-	}> | null;
+	} | null;
+} | null;
+// Variable: fundraiserPromoQuery
+// Query: *[_type == "fundraiserPage" && _id == "fundraiserPage"][0] {			title,			startDate,			endDate		}
+export type FundraiserPromoQueryResult = {
+	title: string | null;
+	startDate: string | null;
+	endDate: string | null;
 } | null;
 
 // Source: ./src/routes/alumni/+page.server.ts
@@ -1008,6 +1134,18 @@ export type AlumniPageQueryResult = Array<{
 	_id: string;
 	personal: {
 		preferredName: string;
+		image?: {
+			asset?: {
+				_ref: string;
+				_type: 'reference';
+				_weak?: boolean;
+				[internalGroqTypeReferenceTo]?: 'sanity.imageAsset';
+			};
+			media?: unknown;
+			hotspot?: SanityImageHotspot;
+			crop?: SanityImageCrop;
+			_type: 'image';
+		};
 		graduationTerm: string;
 		majors?: Array<string>;
 	} | null;
@@ -1065,63 +1203,20 @@ export type BoardPageQueryResult = Array<{
 	}>;
 }>;
 
-// Source: ./src/routes/competition/+page.server.ts
-// Variable: competitionPageQuery
-// Query: *[_type == "competitionPage"][0] {			content		}
-export type CompetitionPageQueryResult = {
-	content: Array<
-		| ({
-				_key: string;
-		  } & Achievements)
-		| {
-				children?: Array<{
-					marks?: Array<string>;
-					text?: string;
-					_type: 'span';
-					_key: string;
-				}>;
-				style?: 'h2' | 'h3' | 'normal';
-				listItem?: never;
-				markDefs?: Array<{
-					href?: string;
-					_type: 'link';
-					_key: string;
-				}>;
-				level?: number;
-				_type: 'block';
-				_key: string;
-		  }
-	> | null;
-} | null;
-
-// Source: ./src/routes/contact/+page.server.ts
-// Variable: contactPageQuery
-// Query: *[_type == "contactPage"][0] {			sections[] {				_key,				title,				description,				contacts[]-> {					_id,					image,					name,					pronouns,					email,					"titles": *[_type == "board"] | order(year desc)[0].sections[].members[person._ref match ^._id].title				}			}		}
-export type ContactPageQueryResult = {
-	sections: Array<{
-		_key: string;
-		title: string;
-		description: string;
-		contacts: Array<{
-			_id: string;
-			image: {
-				asset?: {
-					_ref: string;
-					_type: 'reference';
-					_weak?: boolean;
-					[internalGroqTypeReferenceTo]?: 'sanity.imageAsset';
-				};
-				media?: unknown;
-				hotspot?: SanityImageHotspot;
-				crop?: SanityImageCrop;
-				_type: 'image';
-			} | null;
-			name: string;
-			pronouns: Array<string> | null;
-			email: string | null;
-			titles: Array<string> | null;
-		}> | null;
-	}> | null;
+// Source: ./src/routes/fundraiser/+page.server.ts
+// Variable: fundraiserQuery
+// Query: *[_type == "fundraiserPage" && _id == "fundraiserPage"][0] {		description,		poster {			asset,			alt		}	}
+export type FundraiserQueryResult = {
+	description: string | null;
+	poster: {
+		asset: {
+			_ref: string;
+			_type: 'reference';
+			_weak?: boolean;
+			[internalGroqTypeReferenceTo]?: 'sanity.imageAsset';
+		} | null;
+		alt: string;
+	} | null;
 } | null;
 
 // Source: ./src/routes/news/+page.server.ts
@@ -1354,22 +1449,149 @@ export type SponsorQueryResult = Array<{
 
 // Source: ./src/routes/subteams/+page.server.ts
 // Variable: subteamPageQuery
-// Query: *[_type == "subteamsPage"][0] {			_id,			subteams[] {				_key,				name,				description			}		}
+// Query: *[_type == "subteamsPage"][0] {			_id,			subteams[] {				_key,				name,				link,				description			}		}
 export type SubteamPageQueryResult = {
 	_id: string;
 	subteams: Array<{
 		_key: string;
 		name: string | null;
+		link: string | null;
 		description: string | null;
 	}> | null;
 } | null;
 
+// Source: ./src/routes/subteams/comingSoon.ts
+// Variable: comingSoonPageQuery
+// Query: *[_type == $type][0] {		title,		intro,		comingSoon	}
+export type ComingSoonPageQueryResult =
+	| {
+			title: null;
+			intro: null;
+			comingSoon: null;
+	  }
+	| {
+			title: string;
+			intro: null;
+			comingSoon: null;
+	  }
+	| {
+			title: string | null;
+			intro: null;
+			comingSoon: null;
+	  }
+	| {
+			title: string;
+			intro: string;
+			comingSoon: null;
+	  }
+	| {
+			title: string;
+			intro: null;
+			comingSoon: string;
+	  }
+	| {
+			title: string;
+			intro: string;
+			comingSoon: string;
+	  }
+	| null;
+
+// Source: ./src/routes/subteams/competition/+page.server.ts
+// Variable: competitionTeamsPageQuery
+// Query: *[_type == "competitionTeamsPage"][0] {			title,			teams[] {				_key,				name,				fullName,				description			},			comingSoon		}
+export type CompetitionTeamsPageQueryResult = {
+	title: string;
+	teams: Array<{
+		_key: string;
+		name: string;
+		fullName: string | null;
+		description: Array<{
+			children?: Array<{
+				marks?: Array<string>;
+				text?: string;
+				_type: 'span';
+				_key: string;
+			}>;
+			style?: 'normal';
+			listItem?: 'bullet' | 'number';
+			markDefs?: Array<{
+				href: string;
+				_type: 'link';
+				_key: string;
+			}>;
+			level?: number;
+			_type: 'block';
+			_key: string;
+		}>;
+	}> | null;
+	comingSoon: string;
+} | null;
+
 // Source: ./src/routes/subteams/outreach/+page.server.ts
 // Variable: outreachPageQuery
-// Query: *[_type == "outreachPage" && _id == "outreachPage"][0] {			title,			intro,			scanLog {				header,				command,				entries[] {					_key,					time,					target,					status,					note				}			},			whatWeDo {				heading,				symbol,				body,				image {					asset-> { url },					alt				}			},			focusAreas {				heading,				symbol,				areas[] {					_key,					tag,					title,					description				}			}		}
+// Query: *[_type == "outreachPage"][0] {			_id,			title,			intro,			whatWeDo {				heading,				body,				images,			},			scanLog {				header,				command,				entries[] {					_key,					time,					target,					status,					note				}			},			focusAreas {				heading,				areas[] {					_key,					tag,					title,					description				}			}		}
 export type OutreachPageQueryResult = {
+	_id: string;
 	title: string;
 	intro: string;
+	whatWeDo: {
+		heading: string;
+		body: string;
+		images: {
+			first?: {
+				asset?: {
+					_ref: string;
+					_type: 'reference';
+					_weak?: boolean;
+					[internalGroqTypeReferenceTo]?: 'sanity.imageAsset';
+				};
+				media?: unknown;
+				hotspot?: SanityImageHotspot;
+				crop?: SanityImageCrop;
+				alt: string;
+				_type: 'image';
+			};
+			second?: {
+				asset?: {
+					_ref: string;
+					_type: 'reference';
+					_weak?: boolean;
+					[internalGroqTypeReferenceTo]?: 'sanity.imageAsset';
+				};
+				media?: unknown;
+				hotspot?: SanityImageHotspot;
+				crop?: SanityImageCrop;
+				alt: string;
+				_type: 'image';
+			};
+			third?: {
+				asset?: {
+					_ref: string;
+					_type: 'reference';
+					_weak?: boolean;
+					[internalGroqTypeReferenceTo]?: 'sanity.imageAsset';
+				};
+				media?: unknown;
+				hotspot?: SanityImageHotspot;
+				crop?: SanityImageCrop;
+				alt: string;
+				_type: 'image';
+			};
+			fourth?: {
+				asset?: {
+					_ref: string;
+					_type: 'reference';
+					_weak?: boolean;
+					[internalGroqTypeReferenceTo]?: 'sanity.imageAsset';
+				};
+				media?: unknown;
+				hotspot?: SanityImageHotspot;
+				crop?: SanityImageCrop;
+				alt: string;
+				_type: 'image';
+			};
+		} | null;
+	} | null;
 	scanLog: {
 		header: string;
 		command: string;
@@ -1381,33 +1603,8 @@ export type OutreachPageQueryResult = {
 			note: string;
 		}>;
 	};
-	whatWeDo: {
-		heading: string;
-		symbol: string | null;
-		body: Array<string>;
-		image: {
-			asset: {
-				url: string | null;
-			} | null;
-			alt: string | null;
-		} | null;
-		imageSecondary?: {
-			asset?: {
-				_ref: string;
-				_type: 'reference';
-				_weak?: boolean;
-				[internalGroqTypeReferenceTo]?: 'sanity.imageAsset';
-			};
-			media?: unknown;
-			hotspot?: SanityImageHotspot;
-			crop?: SanityImageCrop;
-			alt?: string;
-			_type: 'image';
-		} | null;
-	};
 	focusAreas: {
 		heading: string;
-		symbol: string | null;
 		areas: Array<{
 			_key: string;
 			tag: string;
@@ -1415,6 +1612,21 @@ export type OutreachPageQueryResult = {
 			description: string;
 		}>;
 	};
+} | null;
+
+// Source: ./src/routes/subteams/social-media/+page.server.ts
+// Variable: socialMediaPageQuery
+// Query: *[_type == "socialMediaPage" && _id == "socialMediaPage"][0] {		metrics[] {			platform,			count,			unit		},		reels[] {			"videoUrl": video.asset->url,			link		}	}
+export type SocialMediaPageQueryResult = {
+	metrics: Array<{
+		platform: 'discord' | 'instagram' | 'linkedin' | 'tiktok';
+		count: number;
+		unit: 'followers' | 'members';
+	}> | null;
+	reels: Array<{
+		videoUrl: string | null;
+		link: string | null;
+	}> | null;
 } | null;
 
 // Source: ./src/routes/timeline/+page.server.ts
@@ -1467,41 +1679,27 @@ export type AchievementsPageQueryResult = {
 	}> | null;
 } | null;
 
-// Source: ./src/routes/fundraiser/+page.server.ts
-// Variable: fundraiserQuery
-// Query: *[_type == "fundraiserPage" && _id == "fundraiserPage"][0] {		poster {			asset,			alt		}	}
-export type FundraiserQueryResult = {
-	poster: {
-		asset: {
-			_ref: string;
-			_type: 'reference';
-			_weak?: boolean;
-			[internalGroqTypeReferenceTo]?: 'sanity.imageAsset';
-		} | null;
-		alt: string;
-	} | null;
-} | null;
-
 // Query TypeMap
 import '@sanity/client';
 declare module '@sanity/client' {
 	interface SanityQueries {
 		'\n    \t*[_type == "calendar"] {\n\t\t\ttitle,\n\t\t\tcalendarLink,\n\t\t\tbackgroundColor,\n\t\t\tsupportingColor,\n\t\t\ttextColor\n\t\t}\n  ': CalendarDataQueryResult;
 		'\n\t\t*[_type == \'homePage\' && _id == "homePage"][0] {\n\t\t\thero,\n\t\t\thighlightNews {\n\t\t\t\tenable,\n\t\t\t\tarticle -> {\n\t\t\t\t\ttitle,\n\t\t\t\t\tcover,\n\t\t\t\t\tdate,\n\t\t\t\t\tslug,\n\t\t\t\t},\n\t\t\t},\n\t\t\tcompetitions {\n\t\t\t\timage,\n\t\t\t\tsubtitle,\n\t\t\t\tdescription,\n\t\t\t},\n\t\t\thackerlab {\n\t\t\t\tlocation,\n\t\t\t\tdescription,\n\t\t\t},\n\t\t}\n  ': HomePageQueryResult;
-		'\n\t\t*[_type == \'info\' && _id == "info"][0] {\n\t\t\tsocials\n\t\t}\n\t':
-			| SocialsQueryResult
-			| AifSocialsQueryResult;
+		'\n\t\t*[_type == \'info\' && _id == "info"][0] {\n\t\t\tsocials\n\t\t}\n\t': SocialsQueryResult;
+		'\n\t\t*[_type == "info" && _id == "info"][0] {\n\t\t\temail,\n\t\t\tapplicationAnnouncement {\n\t\t\t\tenabled,\n\t\t\t\topensAt,\n\t\t\t\tclosesAt,\n\t\t\t\tlink\n\t\t\t}\n\t\t}\n\t': InfoQueryResult;
+		'\n\t\t*[_type == "fundraiserPage" && _id == "fundraiserPage"][0] {\n\t\t\ttitle,\n\t\t\tstartDate,\n\t\t\tendDate\n\t\t}\n\t': FundraiserPromoQueryResult;
 		'\n        *[_type == "alumni"] {\n            _id,\n            personal,\n            currentRole,\n            cyberUCI,\n            quote\n        }\n  ': AlumniPageQueryResult;
 		'\n\t\t*[_type == "board"] | order(year desc) {\n\t\t\t_id,\n\t\t\tyear,\n\t\t\tsections[] {\n\t\t\t\t_key,\n\t\t\t\tlabel,\n\t\t\t\t"members": members[].person-> {\n\t\t\t\t\t"person": @,\n\t\t\t\t\t"titles": ^.members[person._ref match ^._id].title\n\t\t\t\t} \n\t\t\t}\n\t\t}\n  ': BoardPageQueryResult;
-		'\n\t*[_type == "fundraiserPage" && _id == "fundraiserPage"][0] {\n\t\tposter {\n\t\t\tasset,\n\t\t\talt\n\t\t}\n\t}\n': FundraiserQueryResult;
-		'\n    *[_type == "competitionPage"][0] {\n\t\t\tcontent\n\t\t}\n  ': CompetitionPageQueryResult;
-		'\n    *[_type == "contactPage"][0] {\n\t\t\tsections[] {\n\t\t\t\t_key,\n\t\t\t\ttitle,\n\t\t\t\tdescription,\n\t\t\t\tcontacts[]-> {\n\t\t\t\t\t_id,\n\t\t\t\t\timage,\n\t\t\t\t\tname,\n\t\t\t\t\tpronouns,\n\t\t\t\t\temail,\n\t\t\t\t\t"titles": *[_type == "board"] | order(year desc)[0].sections[].members[person._ref match ^._id].title\n\t\t\t\t}\n\t\t\t}\n\t\t}\n  ': ContactPageQueryResult;
+		'\n\t*[_type == "fundraiserPage" && _id == "fundraiserPage"][0] {\n\t\tdescription,\n\t\tposter {\n\t\t\tasset,\n\t\t\talt\n\t\t}\n\t}\n': FundraiserQueryResult;
 		'\n\t\t*[_type == "news"] | order(date desc) {\n\t\t\t_id,\n\t\t\ttitle,\n\t\t\tdate,\n\t\t\tcover,\n\t\t\tsource,\n\t\t\tlink,\n\t\t}\n  \t': NewsPageQueryResult;
 		'\n\t\t*[_type == "corporatePage" && _id == "corporatePage"][0] {\n\t\t\tsponsorshipPackage {\n\t\t\t\tfile {\n\t\t\t\t\tasset-> { url }\n\t\t\t\t}\n\t\t\t},\n\t\t\thero {\n\t\t\t\tlabel,\n\t\t\t\theadline,\n\t\t\t\tdescription\n\t\t\t},\n\t\t\ttiersDescription,\n\t\t\tadditionalOpportunitiesDescription,\n\t\t\tabout[] {\n\t\t\t\t_key,\n\t\t\t\ttitle,\n\t\t\t\tdescription\n\t\t\t},\n\t\t\twhySponsor[] {\n\t\t\t\t_key,\n\t\t\t\ttitle,\n\t\t\t\tdescription\n\t\t\t},\n\t\t\tclubEvents {\n\t\t\t\tdescription,\n\t\t\t\tevents[] {\n\t\t\t\t\t_key,\n\t\t\t\t\ttitle,\n\t\t\t\t\tdescription,\n\t\t\t\t\timage\n\t\t\t\t}\n\t\t\t},\n\t\t\ttiers[] {\n\t\t\t\t_key,\n\t\t\t\tname,\n\t\t\t\tprice,\n\t\t\t\tcolor,\n\t\t\t\tinheritedPerks,\n\t\t\t\tperks\n\t\t\t},\n\t\t\tachievements[] {\n\t\t\t\t_key,\n\t\t\t\tyear,\n\t\t\t\ttext\n\t\t\t},\n\t\t\tcontacts[] {\n\t\t\t\t_key,\n\t\t\t\tlabel,\n\t\t\t\tvalue,\n\t\t\t\thref\n\t\t\t},\n\t\t\tadditionalOpportunities[] {\n\t\t\t\t_key,\n\t\t\t\ttitle,\n\t\t\t\tdescription\n\t\t\t}\n\t\t}\n\t': CorporatePageQueryResult;
 		'\n    *[_type == "resourcecopy"] {\n      _id,\n      title,\n      content,\n      externalResource,\n      category,\n      link,\n      thumbnail {\n        asset->{\n          url\n        },\n        alt,\n        isLogo\n      },\n      "tags": tags[]->{ title, type }\n    }\n  ': ResourcesQueryResult;
 		'\n\t\t*[_type == "sponsor"] {\n\t\t\t_id,\n\t\t\tsince,\n\t\t\ttier,\n\t\t\tname,\n\t\t\tlogo {\n\t\t\t\tasset->{\n\t\t\t\t\turl\n\t\t\t\t},\n\t\t\t\talt\n\t\t\t},\n\t\t\tlogoDark {\n\t\t\t\tasset->{\n\t\t\t\t\turl\n\t\t\t\t}\n\t\t\t},\n\t\t\tnote\n\t\t}\n  ': SponsorQueryResult;
-		'\n\t\t*[_type == "subteamsPage"][0] {\n\t\t\t_id,\n\t\t\tsubteams[] {\n\t\t\t\t_key,\n\t\t\t\tname,\n\t\t\t\tdescription\n\t\t\t}\n\t\t}\n  ': SubteamPageQueryResult;
-		'\n\t\t*[_type == "outreachPage" && _id == "outreachPage"][0] {\n\t\t\ttitle,\n\t\t\tintro,\n\t\t\tscanLog {\n\t\t\t\theader,\n\t\t\t\tcommand,\n\t\t\t\tentries[] {\n\t\t\t\t\t_key,\n\t\t\t\t\ttime,\n\t\t\t\t\ttarget,\n\t\t\t\t\tstatus,\n\t\t\t\t\tnote\n\t\t\t\t}\n\t\t\t},\n\t\t\twhatWeDo {\n\t\t\t\theading,\n\t\t\t\tsymbol,\n\t\t\t\tbody,\n\t\t\t\timage {\n\t\t\t\t\tasset-> { url },\n\t\t\t\t\talt\n\t\t\t\t}\n\t\t\t},\n\t\t\tfocusAreas {\n\t\t\t\theading,\n\t\t\t\tsymbol,\n\t\t\t\tareas[] {\n\t\t\t\t\t_key,\n\t\t\t\t\ttag,\n\t\t\t\t\ttitle,\n\t\t\t\t\tdescription\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t': OutreachPageQueryResult;
+		'\n\t\t*[_type == "subteamsPage"][0] {\n\t\t\t_id,\n\t\t\tsubteams[] {\n\t\t\t\t_key,\n\t\t\t\tname,\n\t\t\t\tlink,\n\t\t\t\tdescription\n\t\t\t}\n\t\t}\n  ': SubteamPageQueryResult;
+		'\n\t*[_type == $type][0] {\n\t\ttitle,\n\t\tintro,\n\t\tcomingSoon\n\t}\n': ComingSoonPageQueryResult;
+		'\n\t\t*[_type == "competitionTeamsPage"][0] {\n\t\t\ttitle,\n\t\t\tteams[] {\n\t\t\t\t_key,\n\t\t\t\tname,\n\t\t\t\tfullName,\n\t\t\t\tdescription\n\t\t\t},\n\t\t\tcomingSoon\n\t\t}\n\t': CompetitionTeamsPageQueryResult;
+		'\n\t\t*[_type == "outreachPage"][0] {\n\t\t\t_id,\n\t\t\ttitle,\n\t\t\tintro,\n\t\t\twhatWeDo {\n\t\t\t\theading,\n\t\t\t\tbody,\n\t\t\t\timages,\n\t\t\t},\n\t\t\tscanLog {\n\t\t\t\theader,\n\t\t\t\tcommand,\n\t\t\t\tentries[] {\n\t\t\t\t\t_key,\n\t\t\t\t\ttime,\n\t\t\t\t\ttarget,\n\t\t\t\t\tstatus,\n\t\t\t\t\tnote\n\t\t\t\t}\n\t\t\t},\n\t\t\tfocusAreas {\n\t\t\t\theading,\n\t\t\t\tareas[] {\n\t\t\t\t\t_key,\n\t\t\t\t\ttag,\n\t\t\t\t\ttitle,\n\t\t\t\t\tdescription\n\t\t\t\t}\n\t\t\t}\n\t\t}\n  ': OutreachPageQueryResult;
+		'\n\t*[_type == "socialMediaPage" && _id == "socialMediaPage"][0] {\n\t\tmetrics[] {\n\t\t\tplatform,\n\t\t\tcount,\n\t\t\tunit\n\t\t},\n\t\treels[] {\n\t\t\t"videoUrl": video.asset->url,\n\t\t\tlink\n\t\t}\n\t}\n': SocialMediaPageQueryResult;
 		'\n\t\t*[_type == "achievementsPage" && _id == "achievementsPage"][0] {\n\t\t\tdescription,\n\t\t\tyears[] | order(year desc) {\n\t\t\t\tyear,\n\t\t\t\tachievements[] | order(month desc) {\n\t\t\t\t\t_key,\n\t\t\t\t\ttitle,\n\t\t\t\t\tmonth,\n\t\t\t\t\tcategory->{ name, color },\n\t\t\t\t\tdescription,\n\t\t\t\t\tplacing,\n\t\t\t\t\timage\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t': AchievementsPageQueryResult;
 	}
 }
