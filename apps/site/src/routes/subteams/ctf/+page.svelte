@@ -4,7 +4,7 @@
 	import BitplanePuzzle from './BitplanePuzzle.svelte';
 
 	import type { PageData } from './$types';
-	import type { CtfRating, CtfResult } from './ctftime.server';
+	import type { CtfRating } from './ctftime.server';
 
 	let { data }: { data: PageData } = $props();
 	const visibleResults = 4;
@@ -32,8 +32,7 @@
 <div class="my-40 space-x">
 	<Title title="Capture the Flag" />
 	<p class="mb-16 max-w-prose type-body-1 text-2">
-		Our open CTF group plays online competitions, shares writeups, and walks newcomers through their
-		first flags.
+		{data.intro}
 	</p>
 	<section aria-labelledby="challenge-title">
 		<BitplanePuzzle />
@@ -109,15 +108,33 @@
 	</section>
 </div>
 
-{#snippet resultCard(result: CtfResult)}
-	<a
-		href="https://ctftime.org/event/{result.eventId}/"
+{#snippet resultCard(result: PageData['seasons'][number]['results'][number])}
+	<div
 		class="block border border-gray-4 rounded-lg border-solid background-2 p-4 text no-underline transition-colors dark:border-graydark-4 hover:border-blue-7 dark:hover:border-bluedark-7"
 	>
-		<p class="m-0 type-heading-1 text-blue-11 dark:text-bluedark-11">#{result.place}</p>
-		<p class="mb-2 mt-3 type-body-1">{result.title}</p>
-		<p class="m-0 type-label text-2">{number.format(result.points)} CTF pts</p>
-	</a>
+		<div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+			<p class="m-0 type-heading-1 text-blue-11 dark:text-bluedark-11">
+				#{result.divisionResult?.place ?? result.place}
+			</p>
+			{#if result.divisionResult}
+				<span class="type-label text-2">{result.divisionResult.division} division</span>
+			{/if}
+		</div>
+		<p class="mb-2 mt-3 type-body-1">
+			<a
+				href="https://ctftime.org/event/{result.eventId}/"
+				class="text no-underline hover:underline">{result.title}</a
+			>
+		</p>
+		{#if result.divisionResult?.scoreboardUrl}
+			<a
+				href={result.divisionResult.scoreboardUrl}
+				class="mb-2 inline-block type-label text-blue-11 dark:text-bluedark-11"
+				>Division scoreboard ↗</a
+			>
+		{/if}
+		<p class="m-0 type-label text-2">{number.format(result.points)} CTFtime pts</p>
+	</div>
 {/snippet}
 
 <style>

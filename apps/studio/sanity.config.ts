@@ -152,6 +152,10 @@ export default defineConfig({
 											.icon(UsersIcon)
 											.child(S.document().schemaType('subteamsPage').documentId('subteamsPage')),
 										S.listItem()
+											.title('CTF Page')
+											.icon(TerminalIcon)
+											.child(S.document().schemaType('ctfPage').documentId('ctfPage')),
+										S.listItem()
 											.title('Outreach Page')
 											.icon(AddUserIcon)
 											.child(S.document().schemaType('outreachPage').documentId('outreachPage')),

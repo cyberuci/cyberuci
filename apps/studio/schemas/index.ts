@@ -4,6 +4,7 @@ import achievementsPage from './pages/achievements';
 import timelineCategory from './timelineCategory';
 import subteams from './pages/subteams';
 import outreach from './pages/outreach';
+import ctf from './pages/ctf';
 import { webPage, socialMediaPage } from './pages/subteamComingSoon';
 import infrastructurePage from './pages/infrastructure';
 import competitionTeamsPage from './pages/competitionTeams';
@@ -28,6 +29,7 @@ export const schemaTypes = [
 	timelineCategory,
 	subteams,
 	outreach,
+	ctf,
 	webPage,
 	socialMediaPage,
 	infrastructurePage,
