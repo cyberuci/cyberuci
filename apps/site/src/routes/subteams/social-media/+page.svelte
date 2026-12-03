@@ -385,7 +385,11 @@
 
 		<div class="px-4">
 			<!-- Reel row width is capped by viewport height so the whole post card fits on screen; hearts overlay this same box -->
-			<div class="reels relative mx-auto" style:--reel-count={reels.length}>
+			<div
+				class="reels relative mx-auto"
+				style:--reel-count={reels.length}
+				style:--reel-cols-sm={Math.min(reels.length, 2)}
+			>
 				{#if liked}
 					{#key heartBurst}
 						<div class="heart-overlay" aria-hidden="true">
@@ -838,15 +842,24 @@
 
 	.reels {
 		--reel-gap: 1.5rem;
+		--reel-cols: var(--reel-count);
 		/* ~18rem covers the card header, action row, caption and padding */
 		max-width: calc(
-			(100svh - 18rem) * 9 / 16 * var(--reel-count) + (var(--reel-count) - 1) * var(--reel-gap)
+			(100svh - 18rem) * 9 / 16 * var(--reel-cols) + (var(--reel-cols) - 1) * var(--reel-gap)
 		);
+	}
+
+	/* On narrow screens, wrap the reels into rows of two instead of squeezing them into one row */
+	@media (max-width: 639px) {
+		.reels {
+			--reel-gap: 0.75rem;
+			--reel-cols: var(--reel-cols-sm);
+		}
 	}
 
 	.reel-grid {
 		display: grid;
-		grid-template-columns: repeat(var(--reel-count), 1fr);
+		grid-template-columns: repeat(var(--reel-cols), 1fr);
 		gap: var(--reel-gap);
 	}
 
@@ -865,11 +878,11 @@
 	.heart-overlay {
 		position: absolute;
 		inset: 0;
-		column-gap: var(--reel-gap);
+		gap: var(--reel-gap);
 		z-index: 10;
 		display: grid;
-		grid-template-columns: repeat(var(--reel-count), 1fr);
-		grid-template-rows: 1fr;
+		grid-template-columns: repeat(var(--reel-cols), 1fr);
+		grid-auto-rows: 1fr;
 		pointer-events: none;
 	}
 
