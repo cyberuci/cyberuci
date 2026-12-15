@@ -39,7 +39,7 @@
 				"value": {
 					"type": "string"
 				},
-				"optional": false
+				"optional": true
 			},
 			"tier": {
 				"type": "objectAttribute",
@@ -57,17 +57,21 @@
 						{
 							"type": "string",
 							"value": "special"
+						},
+						{
+							"type": "string",
+							"value": "mentors"
 						}
 					]
 				},
-				"optional": false
+				"optional": true
 			},
 			"name": {
 				"type": "objectAttribute",
 				"value": {
 					"type": "string"
 				},
-				"optional": false
+				"optional": true
 			},
 			"logo": {
 				"type": "objectAttribute",
@@ -132,7 +136,7 @@
 							"value": {
 								"type": "string"
 							},
-							"optional": false
+							"optional": true
 						},
 						"_type": {
 							"type": "objectAttribute",
@@ -143,7 +147,7 @@
 						}
 					}
 				},
-				"optional": false
+				"optional": true
 			},
 			"logoDark": {
 				"type": "objectAttribute",
@@ -241,28 +245,28 @@
 					"value": {
 						"type": "number"
 					},
-					"optional": false
+					"optional": true
 				},
 				"bottom": {
 					"type": "objectAttribute",
 					"value": {
 						"type": "number"
 					},
-					"optional": false
+					"optional": true
 				},
 				"left": {
 					"type": "objectAttribute",
 					"value": {
 						"type": "number"
 					},
-					"optional": false
+					"optional": true
 				},
 				"right": {
 					"type": "objectAttribute",
 					"value": {
 						"type": "number"
 					},
-					"optional": false
+					"optional": true
 				}
 			}
 		}
@@ -285,28 +289,28 @@
 					"value": {
 						"type": "number"
 					},
-					"optional": false
+					"optional": true
 				},
 				"y": {
 					"type": "objectAttribute",
 					"value": {
 						"type": "number"
 					},
-					"optional": false
+					"optional": true
 				},
 				"height": {
 					"type": "objectAttribute",
 					"value": {
 						"type": "number"
 					},
-					"optional": false
+					"optional": true
 				},
 				"width": {
 					"type": "objectAttribute",
 					"value": {
 						"type": "number"
 					},
-					"optional": false
+					"optional": true
 				}
 			}
 		}
@@ -351,14 +355,14 @@
 				"value": {
 					"type": "string"
 				},
-				"optional": false
+				"optional": true
 			},
 			"calendarLink": {
 				"type": "objectAttribute",
 				"value": {
 					"type": "string"
 				},
-				"optional": false
+				"optional": true
 			},
 			"backgroundColor": {
 				"type": "objectAttribute",
@@ -366,7 +370,7 @@
 					"type": "inline",
 					"name": "color"
 				},
-				"optional": false
+				"optional": true
 			},
 			"supportingColor": {
 				"type": "objectAttribute",
@@ -374,7 +378,7 @@
 					"type": "inline",
 					"name": "color"
 				},
-				"optional": false
+				"optional": true
 			},
 			"textColor": {
 				"type": "objectAttribute",
@@ -382,7 +386,7 @@
 					"type": "inline",
 					"name": "color"
 				},
-				"optional": false
+				"optional": true
 			}
 		}
 	},
@@ -480,7 +484,7 @@
 				"value": {
 					"type": "string"
 				},
-				"optional": false
+				"optional": true
 			},
 			"applicationAnnouncement": {
 				"type": "objectAttribute",
@@ -492,28 +496,28 @@
 							"value": {
 								"type": "boolean"
 							},
-							"optional": false
+							"optional": true
 						},
 						"opensAt": {
 							"type": "objectAttribute",
 							"value": {
 								"type": "string"
 							},
-							"optional": false
+							"optional": true
 						},
 						"closesAt": {
 							"type": "objectAttribute",
 							"value": {
 								"type": "string"
 							},
-							"optional": false
+							"optional": true
 						},
 						"link": {
 							"type": "objectAttribute",
 							"value": {
 								"type": "string"
 							},
-							"optional": false
+							"optional": true
 						}
 					}
 				},
@@ -531,14 +535,14 @@
 								"value": {
 									"type": "string"
 								},
-								"optional": false
+								"optional": true
 							},
 							"link": {
 								"type": "objectAttribute",
 								"value": {
 									"type": "string"
 								},
-								"optional": false
+								"optional": true
 							}
 						},
 						"rest": {
@@ -598,7 +602,7 @@
 				"value": {
 					"type": "number"
 				},
-				"optional": false
+				"optional": true
 			},
 			"sections": {
 				"type": "objectAttribute",
@@ -612,7 +616,7 @@
 								"value": {
 									"type": "string"
 								},
-								"optional": false
+								"optional": true
 							},
 							"members": {
 								"type": "objectAttribute",
@@ -626,7 +630,7 @@
 												"value": {
 													"type": "string"
 												},
-												"optional": false
+												"optional": true
 											},
 											"terms": {
 												"type": "objectAttribute",
@@ -666,7 +670,7 @@
 													},
 													"dereferencesTo": "person"
 												},
-												"optional": false
+												"optional": true
 											},
 											"_type": {
 												"type": "objectAttribute",
@@ -689,7 +693,7 @@
 										}
 									}
 								},
-								"optional": false
+								"optional": true
 							},
 							"_type": {
 								"type": "objectAttribute",
@@ -712,7 +716,7 @@
 						}
 					}
 				},
-				"optional": false
+				"optional": true
 			}
 		}
 	},
@@ -756,7 +760,7 @@
 				"value": {
 					"type": "string"
 				},
-				"optional": false
+				"optional": true
 			},
 			"slug": {
 				"type": "objectAttribute",
@@ -764,7 +768,7 @@
 					"type": "inline",
 					"name": "slug"
 				},
-				"optional": false
+				"optional": true
 			},
 			"pronouns": {
 				"type": "objectAttribute",
@@ -895,7 +899,7 @@
 				"value": {
 					"type": "number"
 				},
-				"optional": false
+				"optional": true
 			}
 		}
 	},
@@ -917,7 +921,7 @@
 					"value": {
 						"type": "string"
 					},
-					"optional": false
+					"optional": true
 				},
 				"source": {
 					"type": "objectAttribute",
@@ -969,7 +973,7 @@
 				"value": {
 					"type": "string"
 				},
-				"optional": false
+				"optional": true
 			},
 			"type": {
 				"type": "objectAttribute",
@@ -1039,7 +1043,7 @@
 							"value": {
 								"type": "string"
 							},
-							"optional": false
+							"optional": true
 						},
 						"image": {
 							"type": "objectAttribute",
@@ -1115,7 +1119,7 @@
 							"value": {
 								"type": "string"
 							},
-							"optional": false
+							"optional": true
 						},
 						"majors": {
 							"type": "objectAttribute",
@@ -1141,7 +1145,7 @@
 							"value": {
 								"type": "string"
 							},
-							"optional": false
+							"optional": true
 						},
 						"company": {
 							"type": "objectAttribute",
@@ -1164,7 +1168,7 @@
 							"value": {
 								"type": "string"
 							},
-							"optional": false
+							"optional": true
 						}
 					}
 				},
@@ -1175,7 +1179,7 @@
 				"value": {
 					"type": "string"
 				},
-				"optional": false
+				"optional": true
 			}
 		}
 	},
@@ -1219,7 +1223,7 @@
 				"value": {
 					"type": "string"
 				},
-				"optional": false
+				"optional": true
 			},
 			"content": {
 				"type": "objectAttribute",
@@ -1368,7 +1372,7 @@
 				"value": {
 					"type": "boolean"
 				},
-				"optional": false
+				"optional": true
 			},
 			"category": {
 				"type": "objectAttribute",
@@ -1490,14 +1494,14 @@
 							"value": {
 								"type": "string"
 							},
-							"optional": false
+							"optional": true
 						},
 						"isLogo": {
 							"type": "objectAttribute",
 							"value": {
 								"type": "boolean"
 							},
-							"optional": false
+							"optional": true
 						},
 						"_type": {
 							"type": "objectAttribute",
@@ -1738,14 +1742,14 @@
 						}
 					}
 				},
-				"optional": false
+				"optional": true
 			},
 			"isMerch": {
 				"type": "objectAttribute",
 				"value": {
 					"type": "boolean"
 				},
-				"optional": false
+				"optional": true
 			},
 			"startDate": {
 				"type": "objectAttribute",
@@ -1824,7 +1828,7 @@
 							"value": {
 								"type": "string"
 							},
-							"optional": false
+							"optional": true
 						},
 						"_type": {
 							"type": "objectAttribute",
@@ -1930,11 +1934,11 @@
 									}
 								}
 							},
-							"optional": false
+							"optional": true
 						}
 					}
 				},
-				"optional": false
+				"optional": true
 			},
 			"hero": {
 				"type": "objectAttribute",
@@ -1946,14 +1950,14 @@
 							"value": {
 								"type": "string"
 							},
-							"optional": false
+							"optional": true
 						},
 						"headline": {
 							"type": "objectAttribute",
 							"value": {
 								"type": "string"
 							},
-							"optional": false
+							"optional": true
 						},
 						"description": {
 							"type": "objectAttribute",
@@ -2095,11 +2099,11 @@
 									}
 								}
 							},
-							"optional": false
+							"optional": true
 						}
 					}
 				},
-				"optional": false
+				"optional": true
 			},
 			"tiersDescription": {
 				"type": "objectAttribute",
@@ -2241,7 +2245,7 @@
 						}
 					}
 				},
-				"optional": false
+				"optional": true
 			},
 			"additionalOpportunitiesDescription": {
 				"type": "objectAttribute",
@@ -2383,7 +2387,7 @@
 						}
 					}
 				},
-				"optional": false
+				"optional": true
 			},
 			"about": {
 				"type": "objectAttribute",
@@ -2397,14 +2401,14 @@
 								"value": {
 									"type": "string"
 								},
-								"optional": false
+								"optional": true
 							},
 							"description": {
 								"type": "objectAttribute",
 								"value": {
 									"type": "string"
 								},
-								"optional": false
+								"optional": true
 							},
 							"_type": {
 								"type": "objectAttribute",
@@ -2427,7 +2431,7 @@
 						}
 					}
 				},
-				"optional": false
+				"optional": true
 			},
 			"whySponsor": {
 				"type": "objectAttribute",
@@ -2441,14 +2445,14 @@
 								"value": {
 									"type": "string"
 								},
-								"optional": false
+								"optional": true
 							},
 							"description": {
 								"type": "objectAttribute",
 								"value": {
 									"type": "string"
 								},
-								"optional": false
+								"optional": true
 							},
 							"_type": {
 								"type": "objectAttribute",
@@ -2471,7 +2475,7 @@
 						}
 					}
 				},
-				"optional": false
+				"optional": true
 			},
 			"clubEvents": {
 				"type": "objectAttribute",
@@ -2618,7 +2622,7 @@
 									}
 								}
 							},
-							"optional": false
+							"optional": true
 						},
 						"events": {
 							"type": "objectAttribute",
@@ -2632,14 +2636,14 @@
 											"value": {
 												"type": "string"
 											},
-											"optional": false
+											"optional": true
 										},
 										"description": {
 											"type": "objectAttribute",
 											"value": {
 												"type": "string"
 											},
-											"optional": false
+											"optional": true
 										},
 										"image": {
 											"type": "objectAttribute",
@@ -2704,7 +2708,7 @@
 														"value": {
 															"type": "string"
 														},
-														"optional": false
+														"optional": true
 													},
 													"_type": {
 														"type": "objectAttribute",
@@ -2715,7 +2719,7 @@
 													}
 												}
 											},
-											"optional": false
+											"optional": true
 										},
 										"_type": {
 											"type": "objectAttribute",
@@ -2738,11 +2742,11 @@
 									}
 								}
 							},
-							"optional": false
+							"optional": true
 						}
 					}
 				},
-				"optional": false
+				"optional": true
 			},
 			"tiers": {
 				"type": "objectAttribute",
@@ -2756,21 +2760,21 @@
 								"value": {
 									"type": "string"
 								},
-								"optional": false
+								"optional": true
 							},
 							"price": {
 								"type": "objectAttribute",
 								"value": {
 									"type": "string"
 								},
-								"optional": false
+								"optional": true
 							},
 							"color": {
 								"type": "objectAttribute",
 								"value": {
 									"type": "string"
 								},
-								"optional": false
+								"optional": true
 							},
 							"inheritedPerks": {
 								"type": "objectAttribute",
@@ -2787,7 +2791,7 @@
 										"type": "string"
 									}
 								},
-								"optional": false
+								"optional": true
 							},
 							"_type": {
 								"type": "objectAttribute",
@@ -2810,7 +2814,7 @@
 						}
 					}
 				},
-				"optional": false
+				"optional": true
 			},
 			"achievements": {
 				"type": "objectAttribute",
@@ -2824,14 +2828,14 @@
 								"value": {
 									"type": "string"
 								},
-								"optional": false
+								"optional": true
 							},
 							"text": {
 								"type": "objectAttribute",
 								"value": {
 									"type": "string"
 								},
-								"optional": false
+								"optional": true
 							},
 							"_type": {
 								"type": "objectAttribute",
@@ -2854,7 +2858,7 @@
 						}
 					}
 				},
-				"optional": false
+				"optional": true
 			},
 			"contacts": {
 				"type": "objectAttribute",
@@ -2868,21 +2872,21 @@
 								"value": {
 									"type": "string"
 								},
-								"optional": false
+								"optional": true
 							},
 							"value": {
 								"type": "objectAttribute",
 								"value": {
 									"type": "string"
 								},
-								"optional": false
+								"optional": true
 							},
 							"href": {
 								"type": "objectAttribute",
 								"value": {
 									"type": "string"
 								},
-								"optional": false
+								"optional": true
 							},
 							"_type": {
 								"type": "objectAttribute",
@@ -2905,7 +2909,7 @@
 						}
 					}
 				},
-				"optional": false
+				"optional": true
 			},
 			"additionalOpportunities": {
 				"type": "objectAttribute",
@@ -2919,14 +2923,14 @@
 								"value": {
 									"type": "string"
 								},
-								"optional": false
+								"optional": true
 							},
 							"description": {
 								"type": "objectAttribute",
 								"value": {
 									"type": "string"
 								},
-								"optional": false
+								"optional": true
 							},
 							"_type": {
 								"type": "objectAttribute",
@@ -2949,7 +2953,7 @@
 						}
 					}
 				},
-				"optional": false
+				"optional": true
 			}
 		}
 	},
@@ -2993,7 +2997,7 @@
 				"value": {
 					"type": "string"
 				},
-				"optional": false
+				"optional": true
 			},
 			"teams": {
 				"type": "objectAttribute",
@@ -3007,7 +3011,7 @@
 								"value": {
 									"type": "string"
 								},
-								"optional": false
+								"optional": true
 							},
 							"fullName": {
 								"type": "objectAttribute",
@@ -3112,7 +3116,7 @@
 																"value": {
 																	"type": "string"
 																},
-																"optional": false
+																"optional": true
 															},
 															"_type": {
 																"type": "objectAttribute",
@@ -3165,7 +3169,7 @@
 										}
 									}
 								},
-								"optional": false
+								"optional": true
 							},
 							"_type": {
 								"type": "objectAttribute",
@@ -3195,7 +3199,7 @@
 				"value": {
 					"type": "string"
 				},
-				"optional": false
+				"optional": true
 			}
 		}
 	},
@@ -3239,28 +3243,28 @@
 				"value": {
 					"type": "string"
 				},
-				"optional": false
+				"optional": true
 			},
 			"terminalLabel": {
 				"type": "objectAttribute",
 				"value": {
 					"type": "string"
 				},
-				"optional": false
+				"optional": true
 			},
 			"splineUrl": {
 				"type": "objectAttribute",
 				"value": {
 					"type": "string"
 				},
-				"optional": false
+				"optional": true
 			},
 			"rackHeading": {
 				"type": "objectAttribute",
 				"value": {
 					"type": "string"
 				},
-				"optional": false
+				"optional": true
 			},
 			"rack": {
 				"type": "objectAttribute",
@@ -3274,14 +3278,14 @@
 								"value": {
 									"type": "string"
 								},
-								"optional": false
+								"optional": true
 							},
 							"description": {
 								"type": "objectAttribute",
 								"value": {
 									"type": "string"
 								},
-								"optional": false
+								"optional": true
 							},
 							"_type": {
 								"type": "objectAttribute",
@@ -3304,21 +3308,21 @@
 						}
 					}
 				},
-				"optional": false
+				"optional": true
 			},
 			"aboutHeading": {
 				"type": "objectAttribute",
 				"value": {
 					"type": "string"
 				},
-				"optional": false
+				"optional": true
 			},
 			"aboutIntro": {
 				"type": "objectAttribute",
 				"value": {
 					"type": "string"
 				},
-				"optional": false
+				"optional": true
 			},
 			"responsibilities": {
 				"type": "objectAttribute",
@@ -3328,14 +3332,14 @@
 						"type": "string"
 					}
 				},
-				"optional": false
+				"optional": true
 			},
 			"teamsHeading": {
 				"type": "objectAttribute",
 				"value": {
 					"type": "string"
 				},
-				"optional": false
+				"optional": true
 			},
 			"teams": {
 				"type": "objectAttribute",
@@ -3349,21 +3353,21 @@
 								"value": {
 									"type": "string"
 								},
-								"optional": false
+								"optional": true
 							},
 							"title": {
 								"type": "objectAttribute",
 								"value": {
 									"type": "string"
 								},
-								"optional": false
+								"optional": true
 							},
 							"description": {
 								"type": "objectAttribute",
 								"value": {
 									"type": "string"
 								},
-								"optional": false
+								"optional": true
 							},
 							"_type": {
 								"type": "objectAttribute",
@@ -3386,14 +3390,14 @@
 						}
 					}
 				},
-				"optional": false
+				"optional": true
 			},
 			"projectsHeading": {
 				"type": "objectAttribute",
 				"value": {
 					"type": "string"
 				},
-				"optional": false
+				"optional": true
 			},
 			"projects": {
 				"type": "objectAttribute",
@@ -3407,21 +3411,21 @@
 								"value": {
 									"type": "string"
 								},
-								"optional": false
+								"optional": true
 							},
 							"title": {
 								"type": "objectAttribute",
 								"value": {
 									"type": "string"
 								},
-								"optional": false
+								"optional": true
 							},
 							"description": {
 								"type": "objectAttribute",
 								"value": {
 									"type": "string"
 								},
-								"optional": false
+								"optional": true
 							},
 							"image": {
 								"type": "objectAttribute",
@@ -3486,7 +3490,7 @@
 											"value": {
 												"type": "string"
 											},
-											"optional": false
+											"optional": true
 										},
 										"_type": {
 											"type": "objectAttribute",
@@ -3520,7 +3524,7 @@
 						}
 					}
 				},
-				"optional": false
+				"optional": true
 			}
 		}
 	},
@@ -3564,21 +3568,21 @@
 				"value": {
 					"type": "string"
 				},
-				"optional": false
+				"optional": true
 			},
 			"intro": {
 				"type": "objectAttribute",
 				"value": {
 					"type": "string"
 				},
-				"optional": false
+				"optional": true
 			},
 			"comingSoon": {
 				"type": "objectAttribute",
 				"value": {
 					"type": "string"
 				},
-				"optional": false
+				"optional": true
 			}
 		}
 	},
@@ -3622,21 +3626,21 @@
 				"value": {
 					"type": "string"
 				},
-				"optional": false
+				"optional": true
 			},
 			"intro": {
 				"type": "objectAttribute",
 				"value": {
 					"type": "string"
 				},
-				"optional": false
+				"optional": true
 			},
 			"comingSoon": {
 				"type": "objectAttribute",
 				"value": {
 					"type": "string"
 				},
-				"optional": false
+				"optional": true
 			}
 		}
 	},
@@ -3680,14 +3684,14 @@
 				"value": {
 					"type": "string"
 				},
-				"optional": false
+				"optional": true
 			},
 			"intro": {
 				"type": "objectAttribute",
 				"value": {
 					"type": "string"
 				},
-				"optional": false
+				"optional": true
 			},
 			"whatWeDo": {
 				"type": "objectAttribute",
@@ -3699,14 +3703,14 @@
 							"value": {
 								"type": "string"
 							},
-							"optional": false
+							"optional": true
 						},
 						"body": {
 							"type": "objectAttribute",
 							"value": {
 								"type": "string"
 							},
-							"optional": false
+							"optional": true
 						},
 						"images": {
 							"type": "objectAttribute",
@@ -3776,7 +3780,7 @@
 													"value": {
 														"type": "string"
 													},
-													"optional": false
+													"optional": true
 												},
 												"_type": {
 													"type": "objectAttribute",
@@ -3852,7 +3856,7 @@
 													"value": {
 														"type": "string"
 													},
-													"optional": false
+													"optional": true
 												},
 												"_type": {
 													"type": "objectAttribute",
@@ -3928,7 +3932,7 @@
 													"value": {
 														"type": "string"
 													},
-													"optional": false
+													"optional": true
 												},
 												"_type": {
 													"type": "objectAttribute",
@@ -4004,7 +4008,7 @@
 													"value": {
 														"type": "string"
 													},
-													"optional": false
+													"optional": true
 												},
 												"_type": {
 													"type": "objectAttribute",
@@ -4035,14 +4039,14 @@
 							"value": {
 								"type": "string"
 							},
-							"optional": false
+							"optional": true
 						},
 						"command": {
 							"type": "objectAttribute",
 							"value": {
 								"type": "string"
 							},
-							"optional": false
+							"optional": true
 						},
 						"entries": {
 							"type": "objectAttribute",
@@ -4056,28 +4060,28 @@
 											"value": {
 												"type": "string"
 											},
-											"optional": false
+											"optional": true
 										},
 										"target": {
 											"type": "objectAttribute",
 											"value": {
 												"type": "string"
 											},
-											"optional": false
+											"optional": true
 										},
 										"status": {
 											"type": "objectAttribute",
 											"value": {
 												"type": "string"
 											},
-											"optional": false
+											"optional": true
 										},
 										"note": {
 											"type": "objectAttribute",
 											"value": {
 												"type": "string"
 											},
-											"optional": false
+											"optional": true
 										},
 										"_type": {
 											"type": "objectAttribute",
@@ -4100,11 +4104,11 @@
 									}
 								}
 							},
-							"optional": false
+							"optional": true
 						}
 					}
 				},
-				"optional": false
+				"optional": true
 			},
 			"focusAreas": {
 				"type": "objectAttribute",
@@ -4116,7 +4120,7 @@
 							"value": {
 								"type": "string"
 							},
-							"optional": false
+							"optional": true
 						},
 						"areas": {
 							"type": "objectAttribute",
@@ -4130,21 +4134,21 @@
 											"value": {
 												"type": "string"
 											},
-											"optional": false
+											"optional": true
 										},
 										"title": {
 											"type": "objectAttribute",
 											"value": {
 												"type": "string"
 											},
-											"optional": false
+											"optional": true
 										},
 										"description": {
 											"type": "objectAttribute",
 											"value": {
 												"type": "string"
 											},
-											"optional": false
+											"optional": true
 										},
 										"_type": {
 											"type": "objectAttribute",
@@ -4167,11 +4171,11 @@
 									}
 								}
 							},
-							"optional": false
+							"optional": true
 						}
 					}
 				},
-				"optional": false
+				"optional": true
 			}
 		}
 	},
@@ -4438,7 +4442,7 @@
 						}
 					}
 				},
-				"optional": false
+				"optional": true
 			},
 			"years": {
 				"type": "objectAttribute",
@@ -4466,14 +4470,14 @@
 												"value": {
 													"type": "string"
 												},
-												"optional": false
+												"optional": true
 											},
 											"month": {
 												"type": "objectAttribute",
 												"value": {
 													"type": "string"
 												},
-												"optional": false
+												"optional": true
 											},
 											"category": {
 												"type": "objectAttribute",
@@ -4503,7 +4507,7 @@
 													},
 													"dereferencesTo": "timelineCategory"
 												},
-												"optional": false
+												"optional": true
 											},
 											"placing": {
 												"type": "objectAttribute",
@@ -4609,7 +4613,7 @@
 										}
 									}
 								},
-								"optional": false
+								"optional": true
 							},
 							"_type": {
 								"type": "objectAttribute",
@@ -4676,7 +4680,7 @@
 				"value": {
 					"type": "string"
 				},
-				"optional": false
+				"optional": true
 			},
 			"color": {
 				"type": "objectAttribute",
@@ -5136,7 +5140,7 @@
 							"value": {
 								"type": "string"
 							},
-							"optional": false
+							"optional": true
 						},
 						"_type": {
 							"type": "objectAttribute",
@@ -5147,7 +5151,7 @@
 						}
 					}
 				},
-				"optional": false
+				"optional": true
 			},
 			"competitions": {
 				"type": "objectAttribute",
@@ -5217,7 +5221,7 @@
 										"value": {
 											"type": "string"
 										},
-										"optional": false
+										"optional": true
 									},
 									"_type": {
 										"type": "objectAttribute",
@@ -5228,25 +5232,25 @@
 									}
 								}
 							},
-							"optional": false
+							"optional": true
 						},
 						"subtitle": {
 							"type": "objectAttribute",
 							"value": {
 								"type": "string"
 							},
-							"optional": false
+							"optional": true
 						},
 						"description": {
 							"type": "objectAttribute",
 							"value": {
 								"type": "string"
 							},
-							"optional": false
+							"optional": true
 						}
 					}
 				},
-				"optional": false
+				"optional": true
 			},
 			"hackerlab": {
 				"type": "objectAttribute",
@@ -5316,7 +5320,7 @@
 										"value": {
 											"type": "string"
 										},
-										"optional": false
+										"optional": true
 									},
 									"_type": {
 										"type": "objectAttribute",
@@ -5327,7 +5331,7 @@
 									}
 								}
 							},
-							"optional": false
+							"optional": true
 						},
 						"images": {
 							"type": "objectAttribute",
@@ -5394,7 +5398,7 @@
 											"value": {
 												"type": "string"
 											},
-											"optional": false
+											"optional": true
 										},
 										"_type": {
 											"type": "objectAttribute",
@@ -5428,7 +5432,7 @@
 						}
 					}
 				},
-				"optional": false
+				"optional": true
 			}
 		}
 	},
@@ -5472,14 +5476,14 @@
 				"value": {
 					"type": "string"
 				},
-				"optional": false
+				"optional": true
 			},
 			"title": {
 				"type": "objectAttribute",
 				"value": {
 					"type": "string"
 				},
-				"optional": false
+				"optional": true
 			},
 			"slug": {
 				"type": "objectAttribute",
@@ -5487,7 +5491,7 @@
 					"type": "inline",
 					"name": "slug"
 				},
-				"optional": false
+				"optional": true
 			},
 			"cover": {
 				"type": "objectAttribute",
@@ -5556,21 +5560,21 @@
 						}
 					}
 				},
-				"optional": false
+				"optional": true
 			},
 			"source": {
 				"type": "objectAttribute",
 				"value": {
 					"type": "string"
 				},
-				"optional": false
+				"optional": true
 			},
 			"link": {
 				"type": "objectAttribute",
 				"value": {
 					"type": "string"
 				},
-				"optional": false
+				"optional": true
 			}
 		}
 	},
@@ -5840,21 +5844,21 @@
 					"value": {
 						"type": "number"
 					},
-					"optional": false
+					"optional": true
 				},
 				"width": {
 					"type": "objectAttribute",
 					"value": {
 						"type": "number"
 					},
-					"optional": false
+					"optional": true
 				},
 				"aspectRatio": {
 					"type": "objectAttribute",
 					"value": {
 						"type": "number"
 					},
-					"optional": false
+					"optional": true
 				}
 			}
 		}

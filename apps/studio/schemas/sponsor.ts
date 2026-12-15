@@ -1,4 +1,4 @@
-import { defineField, defineType } from 'sanity';
+import { defineField, defineType, Studio } from 'sanity';
 import { Handshake } from 'lucide-react';
 
 export default defineType({
@@ -22,7 +22,8 @@ export default defineType({
 				list: [
 					{ title: 'Gold', value: 'gold' },
 					{ title: 'Silver', value: 'silver' },
-					{ title: 'Special Thanks', value: 'special' }
+					{ title: 'Special Thanks', value: 'special' },
+					{ title: 'Mentors', value: 'mentors' }
 				]
 			},
 			validation: (Rule) => Rule.required()
